@@ -1,0 +1,1506 @@
+{
+  "_hinweis": "Chỉ trị số CÓ NHÃN ngữ nghĩa mới được bóc tự động. Trường null cần đọc từ .dwg hoặc nhập tay — xem pruefhinweise từng mã.",
+  "_quelle_status": "entwurf",
+  "profile": {
+    "WH_1S_HDD_ANGL_4,8m": {
+      "canonical": "WH_1S_HDD_ANGL_4,8m",
+      "n_systeme": 1,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 4.8,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1139.8,
+        544.3
+      ],
+      "achsabstand_m": 4.8,
+      "_uebernommen": {
+        "achsabstand_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "boeschung_grad": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "lastfreier_streifen_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "arbeitsbreite_min_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf"
+      },
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 13.3,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_1S_HDD_ANGL_5,0m": {
+      "canonical": "WH_1S_HDD_ANGL_5,0m",
+      "n_systeme": 1,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        717.7,
+        506.1
+      ],
+      "achsabstand_m": 5.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_1S_HDD_ANGL_5,4m": {
+      "canonical": "WH_1S_HDD_ANGL_5,4m",
+      "n_systeme": 1,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.4,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1565.9,
+        1019.5
+      ],
+      "achsabstand_m": 5.4,
+      "_uebernommen": {
+        "achsabstand_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "boeschung_grad": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "lastfreier_streifen_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "arbeitsbreite_min_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf"
+      },
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 13.3,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_1S_KP_ALL_2,5m": {
+      "canonical": "WH_1S_KP_ALL_2,5m",
+      "n_systeme": 1,
+      "bauform": "KP_ALL",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1270.3,
+        163.5
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "entwaesserung": "Horizontaldrainage",
+      "lastfreier_streifen_m": 2.0,
+      "_uebernommen": {
+        "lastfreier_streifen_m": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_ALL_3,0m": {
+      "canonical": "WH_1S_KP_ALL_3,0m",
+      "n_systeme": 1,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1272.0,
+        461.2
+      ],
+      "grabentiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 6.6,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_ALL_3,5m": {
+      "canonical": "WH_1S_KP_ALL_3,5m",
+      "n_systeme": 1,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1270.7,
+        759.1
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 7.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_ALL_4,0m": {
+      "canonical": "WH_1S_KP_ALL_4,0m",
+      "n_systeme": 1,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1269.1,
+        1056.3
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 8.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_ALL_4,5m": {
+      "canonical": "WH_1S_KP_ALL_4,5m",
+      "n_systeme": 1,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1269.1,
+        1354.0
+      ],
+      "grabentiefe_m": 4.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 9.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_MSP_2,5m": {
+      "canonical": "WH_1S_KP_MSP_2,5m",
+      "n_systeme": 1,
+      "bauform": "KP_MSP",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 1+2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1188.4,
+        414.4
+      ],
+      "boeschung_grad": 45.0,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_MSP_3,0m": {
+      "canonical": "WH_1S_KP_MSP_3,0m",
+      "n_systeme": 1,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1143.1,
+        282.3
+      ],
+      "grabentiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "arbeitsbreite_min_m": 8.1,
+      "_uebernommen": {
+        "arbeitsbreite_min_m": "Profile Wasserhaltung Fischer_MSP 1+2.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_MSP_3,5m": {
+      "canonical": "WH_1S_KP_MSP_3,5m",
+      "n_systeme": 1,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1141.8,
+        580.1
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 9.1,
+      "entwaesserung": "Brunnen",
+      "grabentiefe_m": 3.5,
+      "_uebernommen": {
+        "grabentiefe_m": "Profile Wasserhaltung Fischer_MSP 1+2.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_KP_MSP_4,0m": {
+      "canonical": "WH_1S_KP_MSP_4,0m",
+      "n_systeme": 1,
+      "bauform": "KP_MSP",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1142.1,
+        877.3
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 10.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_1S_RG_OBW": {
+      "canonical": "WH_1S_RG_OBW",
+      "n_systeme": 1,
+      "bauform": "RG_OBW",
+      "suffix_wert": null,
+      "suffix_bedeutung": null,
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_RG_OBW_1S_2S.pdf",
+      "quelle_ordner": "Grabenprofile_20250716_Strecke_2_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1112.6,
+        482.4
+      ],
+      "boeschung_grad": 45.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_10,0m": {
+      "canonical": "WH_2S_HDD_ANGL_10,0m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 10.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        895.9
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 46.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'achsabstand_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_12,5m": {
+      "canonical": "WH_2S_HDD_ANGL_12,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 12.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        1193.5
+      ],
+      "achsabstand_m": 12.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 53.7,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_14,5m": {
+      "canonical": "WH_2S_HDD_ANGL_14,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 14.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        1491.1
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 66.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'achsabstand_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_15,0m": {
+      "canonical": "WH_2S_HDD_ANGL_15,0m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 15.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        1788.8
+      ],
+      "achsabstand_m": 15.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 76.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_26,5m": {
+      "canonical": "WH_2S_HDD_ANGL_26,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 26.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        2086.4
+      ],
+      "achsabstand_m": 26.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 78.7,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_4,5m": {
+      "canonical": "WH_2S_HDD_ANGL_4,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 4.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1252.2,
+        671.9
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'achsabstand_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_4,8m": {
+      "canonical": "WH_2S_HDD_ANGL_4,8m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 4.8,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1139.8,
+        544.3
+      ],
+      "achsabstand_m": 4.8,
+      "_uebernommen": {
+        "achsabstand_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "boeschung_grad": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "lastfreier_streifen_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "arbeitsbreite_min_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf"
+      },
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 13.3,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_5,0m": {
+      "canonical": "WH_2S_HDD_ANGL_5,0m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1252.2,
+        969.6
+      ],
+      "achsabstand_m": 5.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 26.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_5,4m": {
+      "canonical": "WH_2S_HDD_ANGL_5,4m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.4,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        2376.6,
+        1027.9
+      ],
+      "achsabstand_m": 5.4,
+      "_uebernommen": {
+        "achsabstand_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "boeschung_grad": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "lastfreier_streifen_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+        "arbeitsbreite_min_m": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf"
+      },
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 13.3,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_5,5m": {
+      "canonical": "WH_2S_HDD_ANGL_5,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1252.2,
+        1267.2
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 28.7,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'achsabstand_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_6,0m": {
+      "canonical": "WH_2S_HDD_ANGL_6,0m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 6.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1252.2,
+        1564.8
+      ],
+      "achsabstand_m": 6.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 31.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_6,5m": {
+      "canonical": "WH_2S_HDD_ANGL_6,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 6.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1252.2,
+        1862.5
+      ],
+      "achsabstand_m": 6.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 33.7,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_HDD_ANGL_8,5m": {
+      "canonical": "WH_2S_HDD_ANGL_8,5m",
+      "n_systeme": 2,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 8.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1709.0,
+        598.2
+      ],
+      "achsabstand_m": 8.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_2S_KP_ALL_2,5m": {
+      "canonical": "WH_2S_KP_ALL_2,5m",
+      "n_systeme": 2,
+      "bauform": "KP_ALL",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1270.3,
+        163.5
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "entwaesserung": "Horizontaldrainage",
+      "lastfreier_streifen_m": 2.0,
+      "_uebernommen": {
+        "lastfreier_streifen_m": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_ALL_3,0m": {
+      "canonical": "WH_2S_KP_ALL_3,0m",
+      "n_systeme": 2,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1272.0,
+        461.2
+      ],
+      "grabentiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 6.6,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_ALL_3,5m": {
+      "canonical": "WH_2S_KP_ALL_3,5m",
+      "n_systeme": 2,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1270.7,
+        759.1
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 7.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_ALL_4,0m": {
+      "canonical": "WH_2S_KP_ALL_4,0m",
+      "n_systeme": 2,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1269.1,
+        1056.3
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 8.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_ALL_4,5m": {
+      "canonical": "WH_2S_KP_ALL_4,5m",
+      "n_systeme": 2,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "quelle_ordner": "04_Grabenprofile",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1269.1,
+        1354.0
+      ],
+      "grabentiefe_m": 4.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 9.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_MSP_2,5m": {
+      "canonical": "WH_2S_KP_MSP_2,5m",
+      "n_systeme": 2,
+      "bauform": "KP_MSP",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 1+2.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1188.4,
+        414.4
+      ],
+      "boeschung_grad": 45.0,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_MSP_3,0m": {
+      "canonical": "WH_2S_KP_MSP_3,0m",
+      "n_systeme": 2,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1143.1,
+        282.3
+      ],
+      "grabentiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "arbeitsbreite_min_m": 8.1,
+      "_uebernommen": {
+        "arbeitsbreite_min_m": "Profile Wasserhaltung Fischer_MSP 1+2.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_MSP_3,5m": {
+      "canonical": "WH_2S_KP_MSP_3,5m",
+      "n_systeme": 2,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1141.8,
+        580.1
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 9.1,
+      "entwaesserung": "Brunnen",
+      "grabentiefe_m": 3.5,
+      "_uebernommen": {
+        "grabentiefe_m": "Profile Wasserhaltung Fischer_MSP 1+2.pdf"
+      },
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_KP_MSP_4,0m": {
+      "canonical": "WH_2S_KP_MSP_4,0m",
+      "n_systeme": 2,
+      "bauform": "KP_MSP",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "quelle_ordner": "Grabenprofile_20250730_Strecke_3_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1142.1,
+        877.3
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 10.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_2S_RG_OBW": {
+      "canonical": "WH_2S_RG_OBW",
+      "n_systeme": 2,
+      "bauform": "RG_OBW",
+      "suffix_wert": null,
+      "suffix_bedeutung": null,
+      "ist_schubgrube": false,
+      "quelle_datei": "RML_250715_Grabenprofile Wasserhaltung_RG_OBW_1S_2S.pdf",
+      "quelle_ordner": "Grabenprofile_20250716_Strecke_2_Berg",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1112.6,
+        482.4
+      ],
+      "boeschung_grad": 45.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_3S_KP_ALL_2,5m": {
+      "canonical": "WH_3S_KP_ALL_2,5m",
+      "n_systeme": 3,
+      "bauform": "KP_ALL",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.1,
+        417.3
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_ALL_3,0m": {
+      "canonical": "WH_3S_KP_ALL_3,0m",
+      "n_systeme": 3,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.9,
+        715.0
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 19.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_ALL_3,5m": {
+      "canonical": "WH_3S_KP_ALL_3,5m",
+      "n_systeme": 3,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.1,
+        1013.0
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 20.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_ALL_4,0m": {
+      "canonical": "WH_3S_KP_ALL_4,0m",
+      "n_systeme": 3,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1723.4,
+        1310.0
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 21.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_MSP_2,5m": {
+      "canonical": "WH_3S_KP_MSP_2,5m",
+      "n_systeme": 3,
+      "bauform": "KP_MSP",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1703.4,
+        408.2
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_MSP_3,0m": {
+      "canonical": "WH_3S_KP_MSP_3,0m",
+      "n_systeme": 3,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1703.6,
+        718.7
+      ],
+      "boeschung_grad": 45.0,
+      "arbeitsbreite_min_m": 24.1,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_MSP_3,5m": {
+      "canonical": "WH_3S_KP_MSP_3,5m",
+      "n_systeme": 3,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1700.0,
+        1009.9
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 25.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_3S_KP_MSP_4,0m": {
+      "canonical": "WH_3S_KP_MSP_4,0m",
+      "n_systeme": 3,
+      "bauform": "KP_MSP",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1694.8,
+        1303.2
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 26.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_HDD_ANGL_5,5m": {
+      "canonical": "WH_4S_HDD_ANGL_5,5m",
+      "n_systeme": 4,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 5.5,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1547.5,
+        628.4
+      ],
+      "achsabstand_m": 5.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_4S_HDD_ANGL_6,0m": {
+      "canonical": "WH_4S_HDD_ANGL_6,0m",
+      "n_systeme": 4,
+      "bauform": "HDD_ANGL",
+      "suffix_wert": 6.0,
+      "suffix_bedeutung": "achsabstand_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_Angleichung_HDD_4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1546.6,
+        926.0
+      ],
+      "achsabstand_m": 6.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 64.2,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay",
+        "grabentiefe_m chưa có — bản vẽ không ghi nhãn"
+      ]
+    },
+    "WH_4S_KP_ALL_2,5m": {
+      "canonical": "WH_4S_KP_ALL_2,5m",
+      "n_systeme": 4,
+      "bauform": "KP_ALL",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.1,
+        417.3
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_ALL_3,0m": {
+      "canonical": "WH_4S_KP_ALL_3,0m",
+      "n_systeme": 4,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.9,
+        715.0
+      ],
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 19.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_ALL_3,5m": {
+      "canonical": "WH_4S_KP_ALL_3,5m",
+      "n_systeme": 4,
+      "bauform": "KP_ALL",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1722.1,
+        1013.0
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 20.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_ALL_4,0m": {
+      "canonical": "WH_4S_KP_ALL_4,0m",
+      "n_systeme": 4,
+      "bauform": "KP_ALL",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1723.4,
+        1310.0
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 21.6,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_MSP_2,5m": {
+      "canonical": "WH_4S_KP_MSP_2,5m",
+      "n_systeme": 4,
+      "bauform": "KP_MSP",
+      "suffix_wert": 2.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1703.4,
+        408.2
+      ],
+      "grabentiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_MSP_3,0m": {
+      "canonical": "WH_4S_KP_MSP_3,0m",
+      "n_systeme": 4,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1703.6,
+        718.7
+      ],
+      "boeschung_grad": 45.0,
+      "arbeitsbreite_min_m": 24.1,
+      "entwaesserung": "Horizontaldrainage",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "không thấy nhãn 'grabentiefe_m' trên hình để đối chiếu",
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_MSP_3,5m": {
+      "canonical": "WH_4S_KP_MSP_3,5m",
+      "n_systeme": 4,
+      "bauform": "KP_MSP",
+      "suffix_wert": 3.5,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1700.0,
+        1009.9
+      ],
+      "grabentiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 25.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    },
+    "WH_4S_KP_MSP_4,0m": {
+      "canonical": "WH_4S_KP_MSP_4,0m",
+      "n_systeme": 4,
+      "bauform": "KP_MSP",
+      "suffix_wert": 4.0,
+      "suffix_bedeutung": "grabentiefe_m",
+      "ist_schubgrube": false,
+      "quelle_datei": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "quelle_ordner": "Grabenprofile_20250905_Strecke_1_Fischer",
+      "quelle_seite": 1,
+      "anchor_xy": [
+        1694.8,
+        1303.2
+      ],
+      "grabentiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "lastfreier_streifen_m": 2.0,
+      "arbeitsbreite_min_m": 26.1,
+      "entwaesserung": "Brunnen",
+      "sohlbreite_m": null,
+      "n_graeben": null,
+      "drainage_tiefe_m": null,
+      "pruefhinweise": [
+        "sohlbreite_m / n_graeben / drainage_tiefe_m: cần .dwg hoặc nhập tay"
+      ]
+    }
+  },
+  "zeichnungen_ohne_code": [
+    {
+      "datei": "120391.pdf",
+      "ordner": "AC-Trasse"
+    },
+    {
+      "datei": "133883.pdf",
+      "ordner": "AC-Trasse"
+    },
+    {
+      "datei": "RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_2 Systeme.pdf",
+      "ordner": "Grabenprofile_20250626_Strecke_1_Berg"
+    },
+    {
+      "datei": "RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_Muffengrube_2 Systeme.pdf",
+      "ordner": "Grabenprofile_20250626_Strecke_1_Berg"
+    },
+    {
+      "datei": "RML_250715_Grabenprofile Wasserhaltung_RG_MUF_1S_2S.pdf",
+      "ordner": "Grabenprofile_20250716_Strecke_2_Berg"
+    },
+    {
+      "datei": "Profile Wasserhaltung Fischer_MUF 1+2.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "Profile Wasserhaltung Fischer_MUF 3.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "Profile Wasserhaltung Fischer_MUF 4.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RG_Schubgrube_2S.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "ordner": "Grabenprofile_20250905_Strecke_1_Fischer"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "ordner": "Grabenprofile_20251022_RV_Berg"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "ordner": "Grabenprofile_20251022_RV_Berg"
+    },
+    {
+      "datei": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "ordner": "Grabenprofile_20251022_RV_Berg"
+    },
+    {
+      "datei": "RML_HE5_Baugruben MOS_Betriebsgebäude.pdf",
+      "ordner": "04_Grabenprofile"
+    }
+  ]
+}

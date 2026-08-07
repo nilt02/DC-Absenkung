@@ -1,0 +1,31 @@
+{
+  "parser_version": "0.1.0",
+  "extracted_at": "2026-08-07T12:59:45.719192+00:00",
+  "crs": "EPSG:25832",
+  "hoehenbezug": "DHHN2016",
+  "sources": [
+    {
+      "file": "BoMe_Anhang_6_Datenbankauszug_V2.xlsx",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\BoMe_Anhang_6_Datenbankauszug_V2.xlsx",
+      "sha256": "ee312802380779607de4dba796f981a2faa3fb3cf7859fb4438df2d46d14f06f",
+      "size_bytes": 19890642,
+      "mtime": "2026-08-06T12:47:54.745085+00:00",
+      "source_version": "V2_draft",
+      "source_status": "entwurf",
+      "sheets_used": [
+        "Datenbank_Boden_Fels",
+        "Abfrage_Körnungslinie_GTB_konfo"
+      ]
+    }
+  ],
+  "outputs": {
+    "boden_index": 1099,
+    "boden_schichten": 3381,
+    "kf_korn": 918,
+    "koernungslinien": 37153,
+    "boden_proben": 7719,
+    "boden_versuche": 14522,
+    "boden_ergebnisse": 48725
+  },
+  "hinweis": "Endteufe của nguồn là cao độ m NN, không phải chiều sâu."
+}

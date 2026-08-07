@@ -1,0 +1,21 @@
+# Nguồn thô — KHÔNG commit (dung lượng lớn, bản quyền bên thứ ba)
+data_raw/
+reports/
+*.dba
+*.dwg
+
+# Excel lockfiles
+~$*.xlsx
+~$*.xlsm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

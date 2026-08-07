@@ -1,0 +1,47 @@
+{
+  "parser_version": "0.1.0",
+  "extracted_at": "2026-08-07T11:10:35.849382+00:00",
+  "crs": "EPSG:25832",
+  "hoehenbezug": "DHHN2016",
+  "sources": [
+    {
+      "file": "Berechnung_Q_Berg.xlsx",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\02_Exceltabelle_Berechnug_Bauwasserhaltung\\Berechnung_Q_Berg.xlsx",
+      "sha256": "ddd02b28b969d21e95582afd3e74e38edef6b902d667d0bd5893c6aa409c727a",
+      "size_bytes": 148130,
+      "mtime": "2025-10-17T09:05:23.823099+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Berechnung_Q_Fisher.xlsx",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\02_Exceltabelle_Berechnug_Bauwasserhaltung\\Berechnung_Q_Fisher.xlsx",
+      "sha256": "b403e4a14b0fc07837c9ca547f7d32511eee62b6c9378e923caad2139bcc1ff3",
+      "size_bytes": 52827,
+      "mtime": "2025-10-27T06:01:18.128254+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Q_Berg_Neuberechnung_10_25_gbm_sharepoint_kopie.xlsx",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\02_Exceltabelle_Berechnug_Bauwasserhaltung\\Q_Berg_Neuberechnung_10_25_gbm_sharepoint_kopie.xlsx",
+      "sha256": "d538606fe26f929954c0041e6a90c25392baa3a63f963b3d3517cbc4fb6c8ac8",
+      "size_bytes": 176506,
+      "mtime": "2026-04-10T06:51:51.009949+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    }
+  ],
+  "outputs": {
+    "trassenabschnitte": 1717,
+    "bohrung_alias": 21
+  },
+  "dong_tieu_de_bi_loai": 0,
+  "chuoi_trang_thai_trong_cot_so": 477,
+  "wfa_klasse_parse_duoc": 102,
+  "bohrung_angegeben": 34,
+  "bohrung_unmapped": 3
+}

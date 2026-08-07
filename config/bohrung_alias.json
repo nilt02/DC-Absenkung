@@ -1,0 +1,171 @@
+{
+  "Bis 19/20/18": {
+    "stations": [
+      "P09-Bis-BK-0019",
+      "P09-Bis-BK-0020",
+      "P09-Bis-BK-0018"
+    ],
+    "unmapped": false,
+    "note": "ô ghép nhiều hố",
+    "n_abschnitte": 1
+  },
+  "Bis 21": {
+    "stations": [
+      "P09-Bis-BK-0021"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Bis 22": {
+    "stations": [
+      "P09-Bis-BK-0022"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Bis 27": {
+    "stations": [
+      "P09-Bis-BK-0027"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 2
+  },
+  "Epp 03": {
+    "stations": [
+      "P09-Epp-BK-0003"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 2
+  },
+  "Epp 05": {
+    "stations": [
+      "P09-Epp-BK-0005"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Gin 09": {
+    "stations": [
+      "P09-Gin-BK-0009"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Gin 10": {
+    "stations": [
+      "P09-Gin-BK-0010"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Hoc 182": {
+    "stations": [
+      "P09-Hoc-BK-0182"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Hoc 214": {
+    "stations": [
+      "P09-Hoc-BK-0214"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 2
+  },
+  "Hoc 33/ Hoc 38/ Hoc 37": {
+    "stations": [
+      "P09-Hoc-BK-0033",
+      "P09-Hoc-BK-0038",
+      "P09-Hoc-BK-0037"
+    ],
+    "unmapped": false,
+    "note": "ô ghép nhiều hố",
+    "n_abschnitte": 1
+  },
+  "Hoc 71": {
+    "stations": [
+      "P09-Hoc-BK-0071"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 2
+  },
+  "Hoc- KRB-01": {
+    "stations": [],
+    "unmapped": true,
+    "note": "mã công trình không phải BK",
+    "n_abschnitte": 2
+  },
+  "Rue 37": {
+    "stations": [
+      "P09-Rue-BK-0037"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Wib 0018": {
+    "stations": [
+      "P09-Wib-BK-0018"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Wib 137": {
+    "stations": [
+      "P09-Wib-BK-0137"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Wib 139": {
+    "stations": [
+      "P09-Wib-BK-0139"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 9
+  },
+  "Wib 27": {
+    "stations": [
+      "P09-Wib-BK-0027"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "Wib 28/29": {
+    "stations": [
+      "P09-Wib-BK-0028",
+      "P09-Wib-BK-0029"
+    ],
+    "unmapped": false,
+    "note": "ô ghép nhiều hố",
+    "n_abschnitte": 1
+  },
+  "Wib 29": {
+    "stations": [
+      "P09-Wib-BK-0029"
+    ],
+    "unmapped": false,
+    "note": "",
+    "n_abschnitte": 1
+  },
+  "keine Info": {
+    "stations": [],
+    "unmapped": true,
+    "note": "ô trống / keine Info",
+    "n_abschnitte": 1
+  }
+}

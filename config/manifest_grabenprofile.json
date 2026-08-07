@@ -1,0 +1,322 @@
+{
+  "parser_version": "0.1.0",
+  "extracted_at": "2026-08-07T12:54:01.303224+00:00",
+  "crs": "EPSG:25832",
+  "hoehenbezug": "DHHN2016",
+  "sources": [
+    {
+      "file": "120391.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\AC-Trasse\\120391.pdf",
+      "sha256": "dd1849f924142f8b8ed51169165c8f77aabec6527440a0dbcd1d75d279a9ed6f",
+      "size_bytes": 503464,
+      "mtime": "2026-02-24T14:03:29.636585+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "133883.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\AC-Trasse\\133883.pdf",
+      "sha256": "021562c42609d7983ff343a904720ea8b45c80918379cc7f31f5da934aeef649",
+      "size_bytes": 799000,
+      "mtime": "2026-02-24T14:03:31.751847+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_2 Systeme.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250626_Strecke_1_Berg\\RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_2 Systeme.pdf",
+      "sha256": "65c0218f66551321ae57f5dc68bc771274f099280c6299e45dfd59d00323979d",
+      "size_bytes": 383876,
+      "mtime": "2025-06-27T08:13:04.684155+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_Muffengrube_2 Systeme.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250626_Strecke_1_Berg\\RML_ING_Arbeitsexemplar_Grabenprofil Bauwasserhaltung_Muffengrube_2 Systeme.pdf",
+      "sha256": "8c4a796310aa27c2c649e38cd43b4589d0f1c36088553f9afd56d3db2a89fd02",
+      "size_bytes": 398869,
+      "mtime": "2025-07-07T06:53:53.622250+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250716_Strecke_2_Berg\\RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S.pdf",
+      "sha256": "123842c4f70bd0414073109a1475625b71c3cedd5be90507d9e21f971b80b130",
+      "size_bytes": 537608,
+      "mtime": "2025-07-16T08:44:58.804313+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_250715_Grabenprofile Wasserhaltung_RG_MUF_1S_2S.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250716_Strecke_2_Berg\\RML_250715_Grabenprofile Wasserhaltung_RG_MUF_1S_2S.pdf",
+      "sha256": "59fb1f8cf1ecfb21a3f77669571c44764ffef569844b3b05d7b9a95d93af11d1",
+      "size_bytes": 506380,
+      "mtime": "2025-07-16T08:45:10.873214+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_250715_Grabenprofile Wasserhaltung_RG_OBW_1S_2S.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250716_Strecke_2_Berg\\RML_250715_Grabenprofile Wasserhaltung_RG_OBW_1S_2S.pdf",
+      "sha256": "c7266e457a0aff53e52ef08d26c33d584633e28695cbe9444d8468e011a4278b",
+      "size_bytes": 409778,
+      "mtime": "2025-07-16T11:17:19.039283+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250730_Strecke_3_Berg\\RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S.pdf",
+      "sha256": "066842337a4964408ffb3bf21e09bc1f7016cd749542e45186041456298e104f",
+      "size_bytes": 495128,
+      "mtime": "2025-07-30T11:29:53.215978+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250730_Strecke_3_Berg\\RML_Grabenprofile Wasserhaltung_HDD_ANGL_1S_2S_Rev02.pdf",
+      "sha256": "ccd3f68d16ce15fd1b31b24dc07dc2e3a4770fd30a41d13d73786839ed0a95cd",
+      "size_bytes": 495303,
+      "mtime": "2025-08-18T09:43:23.108378+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev02.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250730_Strecke_3_Berg\\RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev02.pdf",
+      "sha256": "8f35d444a5e9ee26f59c5d48adc6886a6ba2b01c6cc20cb7369515f4ff991e58",
+      "size_bytes": 509437,
+      "mtime": "2025-07-31T09:13:50.282139+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250730_Strecke_3_Berg\\RML_Grabenprofile Wasserhaltung_KP_MSP_1S_2S_Rev03.pdf",
+      "sha256": "952a81701ca98676ef3fd76d03b367e9be076716a1957c2d6ea9fa50929f8e1c",
+      "size_bytes": 508886,
+      "mtime": "2025-08-18T08:53:56.143727+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_ALL 1+2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_ALL 1+2.pdf",
+      "sha256": "8ee34fd07be5bb49110e369b7ba0f94a99f020bb5b93af16210d345d16947205",
+      "size_bytes": 475652,
+      "mtime": "2025-10-15T09:42:47.825008+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_ALL 3+4.pdf",
+      "sha256": "11c4c9e92eeaf64022b1d17e1072bf393ea3427e5f32cd6d1a94cd14e3d00e71",
+      "size_bytes": 757509,
+      "mtime": "2025-10-15T09:42:53.481143+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_Angleichung_HDD_1.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_Angleichung_HDD_1.pdf",
+      "sha256": "520e18589a4a4e96ef63ffced93ba9107c97567979e48e94d733952b9c485b70",
+      "size_bytes": 244516,
+      "mtime": "2025-10-15T09:42:58.878852+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_1von2-1.pdf",
+      "sha256": "6f1819776d9597e4d6725bbd5f22ed7b1c19ad19b6adb7c09030cef469a7adc5",
+      "size_bytes": 511955,
+      "mtime": "2025-10-15T09:43:05.220771+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_Angleichung_HDD_2_Blatt_2von2.pdf",
+      "sha256": "3c541fe6814d68002747c60bad7d88cd047ea0c1865d3f986dea4614145b0e4f",
+      "size_bytes": 554168,
+      "mtime": "2025-10-15T09:43:10.838169+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_Angleichung_HDD_4.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_Angleichung_HDD_4.pdf",
+      "sha256": "a585d9e5fe2e518d114c4335751709d8e768d882a617c117a66929ec8a8f963e",
+      "size_bytes": 330554,
+      "mtime": "2025-10-15T09:43:15.355472+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_MSP 1+2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_MSP 1+2.pdf",
+      "sha256": "92acd2c9b7064a871b0deda7b2c3aa7d2609e5045be2f28dd70acc3bcf0e08de",
+      "size_bytes": 478280,
+      "mtime": "2025-10-15T09:43:20.352262+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_MSP 3+4.pdf",
+      "sha256": "9514386590e0b6f8be278e569a17aac3f4e978c8bb60fc11a3ca4e5c41b87e4f",
+      "size_bytes": 778019,
+      "mtime": "2025-10-15T09:43:25.686023+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_MUF 1+2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_MUF 1+2.pdf",
+      "sha256": "5d17c76438ef31355536ffa8e9c276ab6c1103e95f326109d150a20e078057db",
+      "size_bytes": 383337,
+      "mtime": "2025-10-15T09:43:30.835341+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_MUF 3.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_MUF 3.pdf",
+      "sha256": "16ad2d0b91f2f1cac83598253ee2b169566cdb923d6e643ece3930c2ccbf048d",
+      "size_bytes": 399347,
+      "mtime": "2025-10-15T09:43:36.157221+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "Profile Wasserhaltung Fischer_MUF 4.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\Profile Wasserhaltung Fischer_MUF 4.pdf",
+      "sha256": "f11b810ca76f08ee4b729e7b2f719b8a54a278062e5d7e39471d6af8948ddd80",
+      "size_bytes": 527236,
+      "mtime": "2025-10-15T09:43:41.898480+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RG_Schubgrube_2S.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\RML_Grabenprofile Wasserhaltung_RG_Schubgrube_2S.pdf",
+      "sha256": "60215a4599f547a2368ad4b5c7e68a9eece463d6d1956ec6d73f8c9ea5759dea",
+      "size_bytes": 411903,
+      "mtime": "2026-01-12T13:50:23.853508+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "sha256": "732fa729bc06e75f4ef27bbfedf96f2d017b09e05dbc0bc3386682f1826e52a9",
+      "size_bytes": 462717,
+      "mtime": "2025-10-22T14:02:22.102184+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "sha256": "e37b64e1d8122acb4034ea3cf9b1e6a1d160b2d232d76f6b830e088d8a5252e7",
+      "size_bytes": 418475,
+      "mtime": "2025-10-22T14:02:22.386214+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20250905_Strecke_1_Fischer\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "sha256": "3c7cef722b6c2e9afc60f96f39e0896d1a4862005982c2b72d89cc2696513634",
+      "size_bytes": 435956,
+      "mtime": "2025-10-22T14:02:22.696743+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20251022_RV_Berg\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ1.pdf",
+      "sha256": "732fa729bc06e75f4ef27bbfedf96f2d017b09e05dbc0bc3386682f1826e52a9",
+      "size_bytes": 462717,
+      "mtime": "2025-10-22T14:02:22.102184+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20251022_RV_Berg\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ2.pdf",
+      "sha256": "e37b64e1d8122acb4034ea3cf9b1e6a1d160b2d232d76f6b830e088d8a5252e7",
+      "size_bytes": 418475,
+      "mtime": "2025-10-22T14:02:22.386214+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\Grabenprofile_20251022_RV_Berg\\RML_Grabenprofile Wasserhaltung_RV_ANGL_Typ3.pdf",
+      "sha256": "3c7cef722b6c2e9afc60f96f39e0896d1a4862005982c2b72d89cc2696513634",
+      "size_bytes": 435956,
+      "mtime": "2025-10-22T14:02:22.696743+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\RML_250715_Grabenprofile Wasserhaltung_KP_ALL_1S_2S_Rev02.pdf",
+      "sha256": "7287b024e447d2fe22885daea01ea7ee2223f62cbccfb553971bcb377a958f50",
+      "size_bytes": 584575,
+      "mtime": "2025-09-03T07:40:36.831062+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    },
+    {
+      "file": "RML_HE5_Baugruben MOS_Betriebsgebäude.pdf",
+      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\DC Absenkung\\04_Grabenprofile\\RML_HE5_Baugruben MOS_Betriebsgebäude.pdf",
+      "sha256": "4d7b082d6fd7bd142920a76f5ade40693bcb9bd9c97374856549911f82977698",
+      "size_bytes": 729320,
+      "mtime": "2025-11-21T08:30:22.966697+00:00",
+      "source_version": "Stand_2025-10-22",
+      "source_status": "entwurf",
+      "sheets_used": []
+    }
+  ],
+  "outputs": {
+    "profile": 54,
+    "zeichnungen_ohne_code": 16
+  }
+}
