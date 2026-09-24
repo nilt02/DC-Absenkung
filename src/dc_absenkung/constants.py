@@ -67,7 +67,20 @@ def monitoring_root() -> Path:
 
 
 def source_bome() -> Path:
-    return monitoring_root() / "downloads" / "BoMe_Anhang_6_Datenbankauszug_V2.xlsx"
+    """Bản ``BoMe_Anhang_6_Datenbankauszug_V<n>.xlsx`` có số phiên bản LỚN NHẤT.
+
+    Chọn theo số ``V<n>``, không theo mtime (chép lại file cũ làm mtime mới hơn).
+    Không có bản nào -> trả đường dẫn V2 để thông báo lỗi còn chỉ đúng chỗ.
+    """
+    import re
+
+    d = monitoring_root() / "downloads"
+    best: tuple[int, Path] | None = None
+    for f in d.glob("BoMe_Anhang_6_Datenbankauszug_V*.xlsx"):
+        m = re.search(r"_V(\d+)\.xlsx$", f.name)
+        if m and not f.name.startswith("~$") and (best is None or int(m.group(1)) > best[0]):
+            best = (int(m.group(1)), f)
+    return best[1] if best else d / "BoMe_Anhang_6_Datenbankauszug_V2.xlsx"
 
 
 def source_dc_absenkung() -> Path:

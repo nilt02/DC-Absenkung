@@ -19,6 +19,7 @@ Ba bẫy của nguồn, xử lý ngay tại đây — xem docs/Datenerfassung_Pl
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -35,7 +36,7 @@ from dc_absenkung.utils import use_utf8_stdout  # noqa: E402
 
 use_utf8_stdout()
 
-PARSER_VERSION = "0.1.0"
+PARSER_VERSION = "0.2.0"
 
 SHEET_HAUPT = "Datenbank_Boden_Fels"
 SHEET_KL = "Abfrage_Körnungslinie_GTB_konfo"
@@ -44,10 +45,43 @@ SHEET_KL = "Abfrage_Körnungslinie_GTB_konfo"
 CTX_LAST = "kurz"
 
 #: Cột do script tự thêm, không phải dữ liệu nguồn.
-HELPER_COLS = {"station_id", "station_key", "gok", "endteufe"}
+HELPER_COLS = {"station_id", "station_key", "gok", "endteufe", "Kreuzungsname", "versuch"}
 
-#: Nguồn hiện tại là bản NHÁP. Đổi thành ("V3", "final") khi có bản phát hành.
-SOURCE_VERSION, SOURCE_STATUS = "V2_draft", "entwurf"
+#: Cột ngữ cảnh mẫu mà V3 dời ra SAU ``kurz`` (V2 đặt trước). Không loại thì chúng
+#: lọt vào ``boden_ergebnisse`` thành "thông số" dạng text.
+CTX_AFTER_KURZ = {"Ansprache Labor", "Bodengruppe DIN 18196 nach Laborversuch"}
+
+#: Deckblatt của V2 lẫn V3 đều KHÔNG ghi Revision/Freigabe -> vẫn là bản nháp.
+#: Số phiên bản đọc từ tên file (``_source_version``).
+SOURCE_STATUS = "entwurf"
+
+
+def _source_version(path: Path) -> str:
+    m = re.search(r"_(V\d+)\.xlsx$", path.name)
+    return f"{m.group(1) if m else path.stem}_draft"
+
+
+def _normalize_schema(df: pd.DataFrame) -> pd.DataFrame:
+    """Đưa header V3 về tên cột mà các hàm build_* dùng (V2).
+
+    V3 (2026-09-24) đổi schema sheet ``Datenbank_Boden_Fels``, không báo trước:
+
+    * ``Kreuzungsname`` → ``Bau-ID`` (cùng trị số ở 98,9 % hố khoan V2∩V3).
+    * ``versuch`` bị BỎ. Ở V2 nó = ``Probename + "-" + kurz`` khi có kết quả và
+      TRỐNG (12 424 dòng) khi chưa có — V3 thay chỗ trống đó bằng cột tường minh
+      ``Ergebnis vorhanden`` (Ja/Nein; ``Nein`` = đã giao làm, CHƯA có số, 9 051
+      dòng toàn trống trị số). Dựng lại ``versuch`` cho MỌI dòng + giữ cờ
+      ``ergebnis_vorhanden`` ⇒ muốn tập V2 thì lọc ``ergebnis_vorhanden == True``.
+    * ``Ansprache Labor``/``Bodengruppe DIN 18196`` dời ra sau ``kurz``.
+    * thêm 2 cột ``Unnamed`` rỗng ở cuối — phải loại, nếu không bị coi là thí nghiệm.
+    """
+    d = df.loc[:, [c for c in df.columns if not str(c).startswith("Unnamed")]].copy()
+    if "Kreuzungsname" not in d.columns and "Bau-ID" in d.columns:
+        d["Kreuzungsname"] = d["Bau-ID"]
+    if "versuch" not in d.columns:
+        ok = d["Probename"].notna() & d["kurz"].notna()
+        d["versuch"] = (d["Probename"].astype(str) + "-" + d["kurz"].astype(str)).where(ok)
+    return d
 
 
 # ---------------------------------------------------------------------------
@@ -183,7 +217,7 @@ def build_proben(
     i_cut = cols.index(CTX_LAST) + 1
     # ``station_id`` là cột phụ do script thêm vào, nằm cuối -> phải loại khỏi lát
     # cắt "mọi cột sau kurz", nếu không nó bị coi là một thí nghiệm.
-    test_cols = [c for c in cols[i_cut:] if c not in HELPER_COLS]
+    test_cols = [c for c in cols[i_cut:] if c not in HELPER_COLS | CTX_AFTER_KURZ]
 
     ctx = pd.DataFrame(
         {
@@ -206,16 +240,26 @@ def build_proben(
     # khoá của cả sheet (chỉ 4 dòng trùng). Bảng "proben" phải ở mức MẪU, còn mức
     # thí nghiệm nằm ở ``boden_ergebnisse``; dedup theo cặp sẽ ra 26 888 dòng,
     # tức là chép lại nguyên sheet dưới một cái tên sai.
+    # ``ergebnis_vorhanden`` (từ V3): False = đã giao làm nhưng CHƯA có số. Giữ các
+    # thí nghiệm đó trong ``versuche`` — chúng là danh sách "còn nợ", không phải rác.
+    if "Ergebnis vorhanden" in df.columns:
+        ev = df["Ergebnis vorhanden"].astype("string").str.strip().str.lower()
+        ctx["ergebnis_vorhanden"] = pd.array(ev.map({"ja": True, "nein": False}), dtype="boolean")
+    else:
+        ctx["ergebnis_vorhanden"] = pd.array([pd.NA] * len(ctx), dtype="boolean")
+
     proben = (
-        ctx.drop(columns=["versuch", "kurz"])
+        ctx.drop(columns=["versuch", "kurz", "ergebnis_vorhanden"])
         .sort_values(["probename"])
         .drop_duplicates(subset=["probename"])
         .reset_index(drop=True)
     )
     versuche = (
         ctx[["station_id", "probename", "versuch", "kurz", "labor", "ansprache_labor",
-             "bodengruppe_din18196", "bemerkung"]]
+             "bodengruppe_din18196", "bemerkung", "ergebnis_vorhanden"]]
         .dropna(subset=["versuch"])
+        # một versuch có thể vừa dòng Ja vừa dòng Nein -> giữ Ja
+        .sort_values("ergebnis_vorhanden", ascending=False, na_position="last", kind="stable")
         .drop_duplicates(subset=["versuch"])
         .reset_index(drop=True)
     )
@@ -316,7 +360,7 @@ def main() -> int:
 
     src_entry = mf.source_entry(
         path,
-        source_version=SOURCE_VERSION,
+        source_version=_source_version(path),
         source_status=SOURCE_STATUS,
         sheets_used=[SHEET_HAUPT, SHEET_KL],
     )
@@ -326,10 +370,11 @@ def main() -> int:
         return 0
 
     if SOURCE_STATUS == "entwurf":
-        print(f"CẢNH BÁO: nguồn là bản NHÁP ({SOURCE_VERSION}) — kết quả không dùng cho hồ sơ chính thức.\n")
+        print(f"CẢNH BÁO: nguồn là bản NHÁP ({_source_version(path)}) — kết quả không dùng cho hồ sơ chính thức.\n")
 
     print(f"Đọc {path.name} ...")
     df, g_map, l_map = read_haupt(path)
+    df = _normalize_schema(df)
     n_in = len(df)
     df["station_id"] = df["BGU-ID"].astype(str).str.strip()
     df = df[df["station_id"].str.match(r"^P\d{2}-", na=False)]
