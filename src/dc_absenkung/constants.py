@@ -75,11 +75,18 @@ def source_bome() -> Path:
     import re
 
     d = monitoring_root() / "downloads"
-    best: tuple[int, Path] | None = None
-    for f in d.glob("BoMe_Anhang_6_Datenbankauszug_V*.xlsx"):
+    # Cùng số V (17.11.2026: V3 nháp 24.09 ở ``downloads/`` + V3 mới trong
+    # ``downloads/03-12_GeoDIN_Hydro/``) ⇒ lấy bản sửa SAU CÙNG. Bản cũ chỉ quét
+    # ``downloads/`` nên bản mới (+27 % dòng) không bao giờ được đọc.
+    best: tuple[tuple[int, float], Path] | None = None
+    for f in [*d.glob("BoMe_Anhang_6_Datenbankauszug_V*.xlsx"),
+              *d.glob("*/BoMe_Anhang_6_Datenbankauszug_V*.xlsx")]:
         m = re.search(r"_V(\d+)\.xlsx$", f.name)
-        if m and not f.name.startswith("~$") and (best is None or int(m.group(1)) > best[0]):
-            best = (int(m.group(1)), f)
+        if not m or f.name.startswith("~$"):
+            continue
+        rang = (int(m.group(1)), f.stat().st_mtime)
+        if best is None or rang > best[0]:
+            best = (rang, f)
     return best[1] if best else d / "BoMe_Anhang_6_Datenbankauszug_V2.xlsx"
 
 

@@ -1,15 +1,15 @@
 {
   "parser_version": "0.2.0",
-  "extracted_at": "2026-09-24T14:52:01.415161+00:00",
+  "extracted_at": "2026-11-17T14:07:25.949550+00:00",
   "crs": "EPSG:25832",
   "hoehenbezug": "DHHN2016",
   "sources": [
     {
       "file": "BoMe_Anhang_6_Datenbankauszug_V3.xlsx",
-      "path": "C:\\Users\\v.tran\\Documents\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\BoMe_Anhang_6_Datenbankauszug_V3.xlsx",
-      "sha256": "3a838e07c03e97cf338b0445a830738255949c756adf23d3820eecaa058cc6b5",
-      "size_bytes": 12596708,
-      "mtime": "2026-09-24T14:24:57.797437+00:00",
+      "path": "D:\\Dokumente\\RML\\PYTHON\\1_MONITORING_MANAGE\\downloads\\03-12_GeoDIN_Hydro\\BoMe_Anhang_6_Datenbankauszug_V3.xlsx",
+      "sha256": "301511d6932087e2383c5e7d885d24f14769005e75965f3d2607b88a0e3dab2b",
+      "size_bytes": 29200198,
+      "mtime": "2026-11-17T10:17:56.794770+00:00",
       "source_version": "V3_draft",
       "source_status": "entwurf",
       "sheets_used": [
@@ -19,13 +19,13 @@
     }
   ],
   "outputs": {
-    "boden_index": 1184,
-    "boden_schichten": 3943,
-    "kf_korn": 1173,
-    "koernungslinien": 43750,
-    "boden_proben": 8438,
-    "boden_versuche": 28656,
-    "boden_ergebnisse": 58103
+    "boden_index": 1409,
+    "boden_schichten": 4595,
+    "kf_korn": 1356,
+    "koernungslinien": 51943,
+    "boden_proben": 10336,
+    "boden_versuche": 34703,
+    "boden_ergebnisse": 65991
   },
   "hinweis": "Endteufe của nguồn là cao độ m NN, không phải chiều sâu."
 }
