@@ -13,8 +13,8 @@ clone về, và **không được nạp qua `importlib`** — nó chạy độc 
 một tab của app desktop. Nguồn dữ liệu tra thẳng sang repo cha bằng
 `constants.monitoring_root()` (tự leo cây thư mục tìm marker, nên đổi chỗ repo không làm chết script).
 
-> **Trạng thái: THU THẬP DỮ LIỆU — giai đoạn A + B đã xong (2026-08-07).**
-> Chưa viết code tính toán thuỷ lực; việc đó quyết sau giai đoạn E.
+> **Trạng thái: ĐÃ TRIỂN KHAI GIAI ĐOẠN A + B + B2 + D + E (Task 1–5).**
+> Đã bổ sung thư viện địa tầng, kiểm tra địa kỹ thuật DIN/EC7, lõi tính thuỷ lực Herth/Arndts–Chapman + FDM 2D, kiểm thử tự động và xuất báo cáo Excel/DOCX/Markdown.
 > Kế hoạch: [`docs/Datenerfassung_Plan.md`](docs/Datenerfassung_Plan.md)
 
 ## Chạy
@@ -88,3 +88,30 @@ DC-Absenkung/
 - Script bóc tách: **dry-run mặc định**, `--apply` mới ghi, idempotent theo sha256.
 - Mâu thuẫn giữa hai nguồn: **giữ bên thắng + ghi `conflicts`**, không lấy trung bình.
 - Nhật ký tiếng Việt, append-only.
+
+## Chạy tính toán, kiểm thử & xuất báo cáo QA (Giai đoạn D–E)
+
+```powershell
+# 1. Cài dependencies (cần pyarrow để đọc config/*.parquet)
+pip install -r requirements.txt
+
+# 2. Chạy kiểm thử tự động (bao gồm kiểm chứng chuẩn Sch_467 & bẫy dữ liệu)
+python -m unittest discover -s tests -v
+
+# 3. Chạy trên bộ dữ liệu mẫu kiểm chứng (--demo) và xuất Excel + Word + Markdown
+python scripts/calc_wasserhaltung.py --demo --fdm --apply
+
+# 4. Kiểm thử trên toàn bộ dữ liệu THẬT config/*.parquet
+python scripts/verify_real_data.py
+python scripts/verify_real_data.py --apply
+
+# 5. Tính toán riêng các đoạn hào chôn cáp sâu ~3 m (2,5 – 3,5 m)
+python scripts/calc_wasserhaltung.py --tiefe-min 2.5 --tiefe-max 3.5 --fdm --apply
+
+# 6. Báo cáo kiểm định QA toàn diện
+python scripts/qa_report.py --apply
+```
+
+Xem chi tiết kiến trúc tính toán tại [`docs/Berechnung_Plan.md`](docs/Berechnung_Plan.md)
+và hướng dẫn kiểm thử dữ liệu thật + nguồn đối chiếu chuẩn Đức tại
+[`docs/Verifikation_und_Quellen.md`](docs/Verifikation_und_Quellen.md).

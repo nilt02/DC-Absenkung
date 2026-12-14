@@ -1,0 +1,339 @@
+{
+  "_hinweis": "BẢN NHÁP — BẮT BUỘC CHUYÊN GIA ĐỊA CHẤT THUỶ VĂN DUYỆT TRƯỚC KHI DÙNG CHÍNH THỨC (docs/Datenerfassung_Plan.md §3 Paket 3). Phân loại sai một lớp thành Stauer sẽ làm đổi Tiefe Stauer và toàn bộ bài toán Auftrieb/Q của đoạn tuyến.",
+  "_geprueft": false,
+  "_geprueft_von": null,
+  "_geprueft_am": null,
+  "_norm": "DIN 4022 / DIN EN ISO 14688 / DIN 18130 / Ad-hoc-AG Boden KA5",
+  "hauptanteil_regeln": {
+    "Kies": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.001,
+        0.1
+      ],
+      "geprueft": false
+    },
+    "Grobkies": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.005,
+        0.1
+      ],
+      "geprueft": false
+    },
+    "Mittelkies": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.001,
+        0.05
+      ],
+      "geprueft": false
+    },
+    "Feinkies": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.0005,
+        0.01
+      ],
+      "geprueft": false
+    },
+    "Sand": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-05,
+        0.001
+      ],
+      "geprueft": false
+    },
+    "Grobsand": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.0002,
+        0.002
+      ],
+      "geprueft": false
+    },
+    "Mittelsand": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        5e-05,
+        0.0005
+      ],
+      "geprueft": false
+    },
+    "Feinsand": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-05,
+        0.0001
+      ],
+      "geprueft": false
+    },
+    "Schluff": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "geprueft": false
+    },
+    "Grobschluff": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-07,
+        5e-06
+      ],
+      "geprueft": false
+    },
+    "Ton": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-11,
+        1e-08
+      ],
+      "geprueft": false
+    },
+    "Tonstein": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-10,
+        1e-07
+      ],
+      "geprueft": false
+    },
+    "Tonmergelstein": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-10,
+        1e-07
+      ],
+      "geprueft": false
+    },
+    "Kalkmergelstein": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "geprueft": false
+    },
+    "Mergel": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-10,
+        1e-07
+      ],
+      "geprueft": false
+    },
+    "Lehm": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "geprueft": false
+    },
+    "Torf": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-07,
+        1e-05
+      ],
+      "geprueft": false
+    },
+    "Braunkohle": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "geprueft": false
+    },
+    "Konglomerat": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-05,
+        0.001
+      ],
+      "geprueft": false
+    },
+    "Brekzie": {
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-06,
+        0.0001
+      ],
+      "geprueft": false
+    },
+    "Quarzit": {
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-05
+      ],
+      "note": "Kluftgrundwasserleiter tuỳ mức độ nứt nẻ",
+      "geprueft": false
+    },
+    "Phyllit": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-09,
+        1e-06
+      ],
+      "note": "đá biến chất ít thấm nếu không nứt nẻ mạnh",
+      "geprueft": false
+    },
+    "Gneis": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-09,
+        1e-06
+      ],
+      "note": "kiểm tra vùng phong hoá vw4-vw5",
+      "geprueft": false
+    },
+    "Glimmerschiefer": {
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-09,
+        1e-06
+      ],
+      "geprueft": false
+    }
+  },
+  "petro_prefix_regeln": [
+    {
+      "pattern": "^(?:f|m|g)?G(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.001,
+        0.1
+      ],
+      "note": "Kies (G, fG, mG, gG)"
+    },
+    {
+      "pattern": "^(?:f|m|g)?S(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-05,
+        0.001
+      ],
+      "note": "Sand (S, fS, mS, gS)"
+    },
+    {
+      "pattern": "^X(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        0.001,
+        0.1
+      ],
+      "note": "Steine/Blöcke (X)"
+    },
+    {
+      "pattern": "^(?:f|m|g)?U(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "note": "Schluff (U)"
+    },
+    {
+      "pattern": "^T(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-11,
+        1e-08
+      ],
+      "note": "Ton (T)"
+    },
+    {
+      "pattern": "^\\^(?:t|mt|ts|tm|tsf)\\b",
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-10,
+        1e-07
+      ],
+      "note": "Tonstein / Tonmergelstein (^t, ^mt)"
+    },
+    {
+      "pattern": "^\\^(?:u|mu|mk|k)\\b",
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-08,
+        1e-06
+      ],
+      "note": "Schluff-/Mergel-/Kalkstein (^u, ^mk, ^k)"
+    },
+    {
+      "pattern": "^\\^(?:s|sa|c|b)\\b",
+      "hydro_einheit": "Grundwasserleiter",
+      "schichttyp": "durchlaessig",
+      "kf_range_ms": [
+        1e-06,
+        0.0001
+      ],
+      "note": "Sandstein/Konglomerat/Brekzie"
+    },
+    {
+      "pattern": "^\\*(?:Gn|Ph|Gl)\\b",
+      "hydro_einheit": "Stauer",
+      "schichttyp": "undurchlaessig",
+      "kf_range_ms": [
+        1e-09,
+        1e-06
+      ],
+      "note": "Kristallin/Metamorphit (*Gn, *Ph, *Gl)"
+    },
+    {
+      "pattern": "^(?:H|F|A)(?:\\b|\\(|,|-)",
+      "hydro_einheit": "Geringleiter",
+      "schichttyp": "schwach_durchlaessig",
+      "kf_range_ms": [
+        1e-07,
+        1e-05
+      ],
+      "note": "Torf/Mudde/Auffüllung — cần kiểm tra thực địa"
+    }
+  ],
+  "nebenanteil_stauer_override": {
+    "hinweis": "Nếu cát/sỏi có thành phần phụ sét/bụi rất cao (u4, t4, t3) → hạ xuống Geringleiter.",
+    "patterns": [
+      "\\b[ut]4\\b",
+      "\\bt3\\b",
+      ",U,",
+      ",T,"
+    ]
+  }
+}
