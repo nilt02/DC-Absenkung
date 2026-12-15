@@ -217,3 +217,27 @@ sai lệch về bản chất, không phải sai lệch về con số.
 5. Có đoạn nào tính ở chế độ `gespannt` chưa?
 6. `laenge` vs `laenge_2` — khi nào dùng cái nào?
 7. Có bản `.dba` mẫu nào kèm file text/XML xuất được không? (nếu có thì sinh input tự động được)
+
+## 8. Công thức giải mã (12/2026) và trả lời §7
+
+> Từ 1 021 model `.dba` (958 FT2 + 63 AP/Konverter, đọc bằng `src/dc_absenkung/dba.py`) ghép với Q/R trong sổ;
+> số kiểm chứng ở [Verifikation_und_Quellen.md](Verifikation_und_Quellen.md). Công thức đầy đủ: ở đó §1.
+
+- **Sickerschlitz**: `Q = [0,73 + 0,27·s/H]·k·x·(H² − (H − s)²)/L` với `L = max(1500·s·√k, 3H)`, `H = Stauer − GW`.
+  Ở §2 trên, R = 1500·s·√k là đúng, nhưng chiều dài tác dụng trong Q không bao giờ nhỏ hơn 3H. `Sch_467`: R = 37 m tính với s
+  trong rãnh sau một bước lặp từ đáy rãnh 3,00 m.
+- `k` là kf của **lớp chứa rãnh**; các lớp khác trong model chỉ để hiển thị. Đây là gốc của phát hiện "lớp thấm mạnh dưới rãnh".
+- **Brunnen**: Forchheimer với `H = đáy giếng − GW` (không phải Stauer), R theo Weyrauch (t = 30 d, p = 0,20), x_i tới điểm bất lợi
+  nhất trên đáy hố; sổ ghi **Q Absenkphase = 1,375 × Q Halten**. (Đánh giá 14.12 thấy công thức cũ của repo cao hơn sổ ~8 × — đã giải: DC dùng H = đáy giếng − GW chứ
+  không phải 18,5 m, x_i theo vị trí giếng thật trong model, và sổ ghi Absenkphase; nay tái lập 0,3 %.)
+
+Trả lời các câu hỏi ở §7:
+
+1. `Rechenwert`: nay là HGW5 do RML giao theo BMK (bảng Planer); FT2 vẫn là số chọn tay từ raster.
+2. Ngưỡng `trocken`: GW ≥ đáy hào + 0,50 m (đích hạ), không phụ thuộc profil nào khác ngoài chiều sâu hào.
+3. `Tiefe Stauer`: FT2 = 20 m giả định; model AP dùng 20–50 m, không ghi trong bảng Planer. Với L = 3H, Q phụ thuộc Stauer.
+4. `p = 0,20`: dùng trong R của giếng (Weyrauch).
+5. Chưa thấy model nào chạy chế độ `gespannt`.
+6. FT2 dùng `laenge_2 = L + 2 × chiều sâu` làm chiều dài rãnh; AP dùng L.
+7. `.dba` là file OLE đọc được (`dba.lese_dba`): GW, Stauer, p, khoảng an toàn, hố (đa giác, mái), rãnh (bố trí, khoảng cách,
+   chiều sâu, bề rộng), giếng (toạ độ, Ø, chiều sâu), lớp (đáy lớp, k).

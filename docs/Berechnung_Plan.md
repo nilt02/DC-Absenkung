@@ -1,39 +1,51 @@
-# Kế hoạch & Tài liệu Triển khai Tính toán Bauwasserhaltung (Giai đoạn D–E)
+# Kiến trúc tính và các quyết định (0.3.0, 15.12.2026)
 
-> Cập nhật nối tiếp Giai đoạn A, B, B2 (`config/` đã cập nhật BoMe V3_draft:
-> 1 461 hố khoan, 4 750 lớp địa tầng, 1 356 dòng `kf_korn`, 1 717 đoạn tuyến, 54 mã mặt cắt).
-> Kế thừa toàn bộ quy ước trong [`Datenerfassung_Plan.md`](Datenerfassung_Plan.md),
-> [`DC_Absenkung_Methodik.md`](DC_Absenkung_Methodik.md) và [`Grabenprofil_Katalog.md`](Grabenprofil_Katalog.md).
+> Thay bản "Giai đoạn D–E" (Dachler ΔL, `tanh`, FDM Laplace). Số kiểm chứng: [Verifikation_und_Quellen.md](Verifikation_und_Quellen.md).
 
----
+## 1. Luồng
 
-## 1. Bốn nguyên tắc kỹ thuật chốt cứng theo tiêu chuẩn Đức & hồ sơ dự án
+```
+Danh sách FT2 (trassenabschnitte.parquet)          Bảng Planer theo BMK (*_Berechnung_Wassermenge.xlsx)
+  + địa tầng/kf BoMe (stratigraphy)                   lớp + kf Mittelwert/90 % + HGW5/MGW (planertabelle)
+  + hình học từ tên profil (resolve_graben_geometrie, stand = FT2 | AP)    + model .dba nếu có (dba)
+                      └──────────────► abschnitt.berechne_abschnitt ◄──────────────┘
+                                         │  hydraulik (công thức DC)
+                                         │  querschnitt (mặt cắt số, hai dị hướng)
+                                         │  geotechnik (UPL)
+                                         ▼
+                              reporting (Excel / Word / Markdown, tiếng Đức)
+```
 
-1. **Bán kính ảnh hưởng `R`:**
-   * `REICHWEITE_C_SICKERSCHLITZ = 1500` ($R = 1500 \cdot s \cdot \sqrt{k}$) cho rãnh thấm ngang / hào cáp kéo dài (khớp hồ sơ PDF DC-Absenkung).
-   * `REICHWEITE_C_BRUNNEN = 3000` ($R = 3000 \cdot s \cdot \sqrt{k}$) cho hệ thống giếng khoan (*Brunnen*).
-2. **Thuỷ lực Herth/Arndts (1994) & Chapman (1956):**
-   * Hai rãnh thấm ngang song song (*Horizontaldrainage DN100*): xét xâm nhập không hoàn toàn qua chiều dài cản thuỷ lực **Dachler** $\Delta L = \frac{H}{\pi}\ln\!\left(\frac{2H}{\pi b}\right)$, hệ số **Chapman** $f_{\text{Ch}} = 0{,}73 + 0{,}27\frac{s}{H}$, tính mực nước tại các **Maßgebende Punkte** (mép hào và tim giữa hai rãnh).
-   * Hệ giếng khoan (*Brunnen*): hỗ trợ cả hai chế độ **frei** (không áp) và **gespannt** (có áp), kiểm tra công suất cực đại 1 giếng theo **Sichardt** ($v_{\max} = \frac{\sqrt{k}}{15}$) và cộng dồn *Superposition*.
-   * Bộ giải số **2D FDM Laplace** (`scipy.sparse`) kiểm chứng chéo mặt cắt ngang nhiều lớp và trích xuất gradient thấm thoát $i_{\max}$ tại đáy hào.
-3. **An toàn địa kỹ thuật DIN EN 1997-1 / DIN 1054 & DIN 4124:**
-   * **Paket 5 (`gespannt`):** Tự động nhận diện nước có áp khi có lớp phủ ít thấm (*Deckschicht*) và mực nước cao hơn nóc tầng chứa → bắt buộc chạy kiểm tra đẩy nổi **UPL** ($\gamma_{G,\text{dst}} = 1{,}05$, $\gamma_{G,\text{stb}} = 0{,}95$) và tính chiều cao cần giảm áp (*Entspannungsbrunnen*).
-   * **HYD (*Hydraulischer Grundbruch*):** Kiểm tra $\mu_{\text{HYD}} = \frac{\gamma_H \gamma_w i}{\gamma_{G,\text{stb}} \gamma'} \le 1{,}00$ ($\gamma_H = 1{,}35$ đất thuận lợi / $1{,}80$ đất bất lợi, BS-T).
-   * **DIN 4124:** Kiểm tra mái dốc $\le 45^\circ$ (đất rời/dính mềm khi sâu $> 1{,}25\text{ m}$), *Lastfreier Streifen* $\ge 0{,}60\text{ m}$, và mực nước hạ thấp tối thiểu $0{,}50\text{ m}$ dưới đáy hào.
-4. **Kỷ luật dữ liệu & QA:**
-   * Giữ nguyên 3 cờ nguồn độc lập (`src_wasserstand`, `src_schichtung`, `src_kf`), `completeness_level = max(...)`.
-   * Không gộp `kf` hiện trường với `kf` đường cong hạt; mọi `kf` hạt phải đi qua `kf.kf_mit_flag(strict=True)`.
-   * Chuẩn hoá `wh_profil` qua `ProfilCode.canonical`; bảo vệ tuyệt đối bẫy hậu tố `KP_*` vs `HDD_ANGL`.
-   * Mọi báo cáo `.xlsx`, `.docx`, `.md` tự động in banner cảnh báo nếu nguồn còn ở trạng thái `entwurf` hoặc `petro_hydro_mapping.json` chưa duyệt (`_geprueft: false`).
+Hai đường dùng **một** hàm tính để không bao giờ ra hai con số khác nhau cho cùng một đoạn.
 
----
+## 2. FT2 và Ausführungsplanung
 
-## 2. Danh sách Task đã triển khai (Task 1 – Task 5)
+| | FT2 (Genehmigungsplanung 10/2025) | AP (theo BMK, cuốn chiếu từ 11/2026) |
+|---|---|---|
+| Rãnh | hai rãnh ngoài cùng của cụm hào, khống chế ở tim | một rãnh ở tim **mỗi** hào cáp, khống chế ở góc đáy |
+| Chiều dài rãnh | L + 2 × chiều sâu (mái đầu) | L của đoạn |
+| Kết quả | cho cả cụm | **cho một hào** (như bảng Planer) |
+| Lặp mức dâng | một bước (`dc_einschritt`) khi model nhiều hào | dạng kín |
+| kf | một lớp (BoMe / sổ) | từng lớp, Mittelwert (đội dùng), 90 % làm cận trên |
+| Chiều sâu rãnh | theo profil (2,8–3,0 m) | bảng; không có: dò từ 2,4 m bước 0,1 m |
 
-| Task | Module / File | Chức năng |
-| :--- | :--- | :--- |
-| **Task 1** | `config/petro_hydro_mapping.json`<br>`config/grabenprofil_overrides.json`<br>`src/dc_absenkung/stratigraphy.py` | Phân loại địa tầng DIN 4022 → `Grundwasserleiter`/`Geringleiter`/`Stauer`, tìm `Tiefe Stauer` thật & `Deckschicht`, chọn `kf` ưu tiên có chặn ngoài dải, và ghép hình học mặt cắt (có file override tạm cho các hào ~3 m trong lúc chờ `.dwg`). |
-| **Task 2** | `src/dc_absenkung/geotechnik.py` | Nhận diện `gespannt` (Paket 5), kiểm tra **UPL**, **HYD** (DIN 1054 Tab. A 2.1), gradient **Sichardt**, và hình học hào **DIN 4124**. |
-| **Task 3** | `src/dc_absenkung/hydraulik.py` | Lõi tính **Chapman + Dachler ΔL** (2 rãnh song song), **Herth/Arndts Brunnen** (*frei*/*gespannt* + *Superposition*), và bộ giải **2D FDM Laplace**. |
-| **Task 4** | `src/dc_absenkung/reporting.py`<br>`scripts/calc_wasserhaltung.py`<br>`scripts/qa_report.py`<br>`scripts/verify_real_data.py` | Chạy hàng loạt (dry-run mặc định, `--apply`), lọc theo độ sâu `--tiefe-min/--tiefe-max`, đối chiếu với kết quả DC-Absenkung, kiểm thử trên dữ liệu thật và xuất báo cáo **Excel (.xlsx) + Word (.docx) + Markdown (.md)**. |
-| **Task 5** | `tests/test_hydraulik.py`<br>`tests/test_geotechnik.py`<br>`tests/test_stratigraphy_and_reporting.py`<br>`docs/Verifikation_und_Quellen.md` | Kiểm thử tự động hồi quy trên hồ sơ thật `Sch_467`, bẫy hậu tố `HDD_ANGL`/`KP_*`, chặn `kf` ngoài dải, `gespannt`/UPL, kiểm tra 5 sheet Excel + báo cáo Word và tài liệu nguồn đối chiếu chuẩn Đức. |
+## 3. Đèn
+
+| Đèn | Khi nào |
+|---|---|
+| **rot** | lớp k ≥ 5 × k lớp rãnh trong vòng 1 m dưới đáy rãnh; mặt cắt kh/kv = 10 ≥ 2 × Q công thức; tầng chứa sâu dưới đáy giếng; rãnh quá nông; rãnh không tới tầng chứa có áp; UPL không đạt mà điểm lấy nước không giải trừ được |
+| **gelb** | mực nước < 0,20 m trên đích; trạng thái áp không biết; hình học suy từ profil cùng loại; UPL không đạt nhưng hạ nước trong tầng chứa giải trừ được; bảng/model lệch nhau (GW > 1 cm, chiều dài > 6 cm, kf > 1 %); kf Mittelwert/Median ngoài 10–90 %; tính lại lệch bảng > 10 % |
+| **grün** | đã tính, không có điều trên |
+| **grau** | không tính được (thiếu mực nước, hình học, lớp hở/chồng) — câu giải thích nói vì sao |
+
+`info` (ví dụ "Kurzer Abschnitt", "Stauer angesetzt") chỉ ghi chú, không đổi đèn.
+
+## 4. Quyết định đã chốt
+
+- Không sao chép DC-Absenkung; tái lập để kiểm, và đo phần DC không thấy bằng mặt cắt số.
+- Hình học: `manuell` (`grabenprofil_overrides.json`, rỗng) > `modell` (`grabenprofil_modelle.json`, từ 958 model FT2) > `familie` > `katalog`.
+  Các số đoán cũ trong overrides đã bỏ.
+- kf phòng thí nghiệm của mẫu dính không bao giờ làm kf tầng chứa (chỉ cảnh báo).
+- Lỗ khoan không gặp tầng chứa: Stauer = max(20 m, đáy lỗ khoan), nguồn `annahme_20m`, có ghi chú.
+- `.dba`: lớp lưu **đáy lớp** (m u. GOK), không phải bề dày; bố trí rãnh ở trường 0x98 (0 einzel, 1 doppel, 2 ring).
+- Hệ số an toàn γ_H giữ 1,35 / 1,80 (BS-P DIN 1054:2010-12) đến khi đối chiếu DIN 1054:2021-04.

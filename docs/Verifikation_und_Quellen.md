@@ -1,81 +1,107 @@
-# Kiểm thử trên dữ liệu thật & Nguồn đối chiếu tiêu chuẩn Đức
+# Kiểm chứng, giới hạn và nguồn
 
-## 1. Kết quả kiểm chứng trên hồ sơ chuẩn `Sch_467` (Rhein-Main-Link)
+> Bản 15.12.2026 (repo 0.3.0, nhánh `feature/wasserhaltung-rechenkern`). Ghi **mọi** phép kiểm, cả kết quả xấu.
+> Đánh giá dẫn tới bản này: `1_MONITORING_MANAGE/docs/DANH_GIA_DC_ABSENKUNG_2026-12-14.md`.
+> Bản trước (Dachler ΔL + `tanh`, FDM cũ) đã bị thay: lệch +45 % khi s nhỏ và −36 % khi s lớn.
 
-Thông số đầu vào trích từ PDF xuất bởi phần mềm thương mại **DC-Absenkung** (`docs/DC_Absenkung_Methodik.md` §3):
-* Mặt cắt: `Sch_467_WH_2S_HDD_ANGL_5,0` — 6 hào song song sâu $1{,}80\text{ m}$, rộng $4{,}30\text{ m}$, khoảng cách trục $5{,}00\text{ m}$, dài $L = 123{,}16\text{ m}$.
-* Hệ thoát nước: 2 rãnh thấm ngang (*Horizontaldrainage DN100*) tại $x = -0{,}70\text{ m}$ và $x = 30{,}00\text{ m}$ ($B_s = 30{,}70\text{ m}$), sâu $3{,}00\text{ m}$, rộng $b = 0{,}10\text{ m}$.
-* Địa chất thủy văn trong hồ sơ: $t_{\text{GW}} = 1{,}00\text{ m u. GOK}$, `Tiefe Stauer` $= 20{,}00\text{ m u. GOK}$ ($H = 19{,}00\text{ m}$), $k = 2{,}0\cdot 10^{-4}\text{ m/s}$, chế độ *Freier Grundwasserspiegel*.
+## 1. Công thức DC-Absenkung (giải mã từ model + PDF)
 
-| Đại lượng | PDF DC-Absenkung | Code Python (`hydraulik.py` — Chapman + Dachler ΔL) | Kiểm chứng 2D FDM (`loese_2d_querschnitt_fdm`) | Sai lệch / Nhận xét |
-| :--- | :---: | :---: | :---: | :--- |
-| Lưu lượng tổng $Q$ [l/s] | **20,70** | **20,02** | 35,3 – 39,4 *(dòng 2D toàn bề dày $19\text{ m}$)* | Lệch **-3,3 %** so với DC-Absenkung |
-| Bán kính ảnh hưởng $R$ [m] | **37** | **38,2** ($C=1500$) | *(dùng biên $R$)* | Lệch **+3,2 %** |
-| Mực nước tại tim giữa 2 rãnh [m u. GOK] | **2,56** | **2,56** | **2,60** | Khớp gần như tuyệt đối (sai lệch $\le 4\text{ cm}$) |
-| Mực nước tại mép hào (cách rãnh $0{,}70\text{ m}$) [m u. GOK] | **2,87** | **2,82** | **2,95** | Khớp trong $\pm 5\text{–}8\text{ cm}$ |
+Rãnh thấm (Sickerschlitz, UFC 3-220-05 Abb. 4-3 c):
 
----
+    Q = [0,73 + 0,27·s/H] · k · x · (H² − (H − s)²) / L,   L = max(1500·s·√k, 3H),   H = Stauer − GW
 
-## 2. Hướng dẫn kiểm thử trên dữ liệu THẬT (`config/*.parquet`)
+- `k` = kf của lớp **chứa rãnh** (rãnh đúng ranh giới ⇒ lớp trên). DC không thấy lớp nào khác.
+- Hai rãnh: mức dâng ở tim `C1C2·(H − s)·s/L`, C1C2 = 0,745; lặp `s = s_ziel + dâng(s)`. Model nhiều hào (FT2):
+  DC chỉ tính MỘT lần từ `s = đáy rãnh − GW` (`dc_einschritt`). "Sichere Seite": C1C2 = 1,3.
+- Một rãnh ở tim hào (Ausführungsplanung): `s = s_ziel + d/(1500·√k)`, d = nửa bề rộng đáy.
+- Đích hạ = đáy hào + 0,50 m; `GW ≥ đích` ⇒ `trocken`.
 
-Trong kho `config/` đã có sẵn dữ liệu thật bóc tách từ dự án Rhein-Main-Link:
-* `config/trassenabschnitte.parquet`: **1 717 đoạn tuyến** (tổng dài $182{,}7\text{ km}$, từ 3 workbook Excel).
-* `config/boden_schichten.parquet`: **4 750 lớp địa tầng** từ **1 461 hố khoan** (BoMe V3_draft).
-* `config/kf_korn.parquet`: **1 356 mẫu `kf` đường cong hạt** kèm cờ hiệu lực Beyer/Hazen.
-* `config/grabenprofil_katalog.json`: **54 mã mặt cắt** từ bản vẽ PDF + `config/grabenprofil_overrides.json` bổ sung tạm cho hào sâu ~3 m.
+Giếng (Mehrbrunnenanlage, Forchheimer/Weyrauch):
 
-### Quy trình chạy kiểm thử cục bộ trên máy của bạn
+    Q_halten = π·k·(H² − (H − s)²) / (ln R − mean ln x_i),   H = đáy giếng − GW,   R = 1,5·√(H·k·t/p)   (t = 30 d, p = 0,2)
 
-```powershell
-# Bước 1: Cài thư viện (bắt buộc có pyarrow để đọc .parquet)
-pip install -r requirements.txt
+- `x_i` tính tới **điểm bất lợi nhất trên đáy hố** (ln r điều hoà ⇒ cực trị nằm trên biên, quét chu vi là đủ).
+- **Q Absenkphase = 1,375 × Q Halten**; sổ FT2 ghi Q Absenkphase. Konverter in cả hai cột (12,06/8,77; 9,77/7,11; 7,96/5,79).
+- Fassungsvermögen nach Sichardt: `h_filter = q_i / (π·d·√k/15)`; dự trữ `H − s − h_filter ≥ 0`. Đội chọn giếng sâu hơn mức tối
+  thiểu 0,1–0,7 m (trung vị 0,4) ⇒ `waehle_brunnentiefe(zuschlag_m = 0,40)`.
 
-# Bước 2: Chạy bộ unit & regression test tự động (14 test cases)
-python -m unittest discover -s tests -v
+Có áp (Girinskij): `F(h) = h²` khi h ≤ D, `2Dh − D²` khi h > D; khớp lời giải số 0,996 và 1,000.
 
-# Bước 3: Kiểm thử toàn bộ dữ liệu thật (1 717 đoạn, 4 750 lớp địa tầng, 1 356 dòng kf_korn)
-python scripts/verify_real_data.py
-python scripts/verify_real_data.py --apply
+## 2. Tái lập Q của DC-Absenkung
 
-# Bước 4: Chạy tính toán riêng cho các đoạn hào đào sâu ~3 m (2,5 – 3,5 m)
-python scripts/calc_wasserhaltung.py --tiefe-min 2.5 --tiefe-max 3.5 --fdm --apply
+| Phép kiểm | Số ca | Kết quả | Test |
+|---|---|---|---|
+| PDF `Sch_467` / `Sch_469` / `fid_462` | 3 | Q 20,63/9,89/69,47 so với 20,70/9,86/69,33 l/s (−0,3/+0,3/+0,2 %); R 37/36/36 m khớp; mực nước tim 2,56/2,40/2,30 so với 2,56/2,40/2,31 m | `test_hydraulik` |
+| PDF `HE5-WHB-0303` (AP, một rãnh) | 1 | mực nước trong rãnh 2,34 m khớp; Q +6,5 % | `test_hydraulik` |
+| Model FT2, rãnh, đầu vào lấy từ model | 347 | \|ΔQ\| trung vị 0,6 %, p90 8 %, lệch hệ thống +0,07 %; R ±1 m ở > 80 % | `test_referenzfaelle` |
+| Model FT2, giếng | 231 | \|ΔQ\| trung vị 0,3 %, p90 1,1 %; R ±1 m ở 229/229 | `test_referenzfaelle` |
+| Model AP HE5_022_026_030 | 15 | DC thấp hơn 0,3–6,5 % (có hệ thống); **0338: −32 %** (s = 0,02 m, xem §5) | `test_referenzfaelle`, `pruefe_planertabelle` |
+| Konverter Ried (Trafostand) | 1 | 8,766 / 8,77 (halten), 7,10 / 7,11 (Weyrauch) | `test_hydraulik` |
+| Konverter, hố lớn, điểm bất lợi trên đáy | nhiều | 4,16 / 4,162 … khớp | thủ công |
+| Tổng Q | 578 | rãnh và giếng ±3 % | `test_referenzfaelle` |
+| Không xu thế theo s (s ≥ 0,20 m) | 5 nhóm | trung vị mỗi nhóm trong ±5 % | `test_referenzfaelle` |
 
-# Bước 5: Chạy báo cáo kiểm định QA toàn diện
-python scripts/qa_report.py --apply
-```
+Chỉ từ **tên profil** (hình học từ model cùng loại, không đọc model của đoạn đó), ca FT2: rãnh trung vị 1,8 %, p90 23 %,
+tổng 4 933 / 5 075 l/s; giếng trung vị 9,6 %, p90 23 %, tổng 602 / 599 l/s. Ca lệch lớn là ca sát đích (đèn vàng).
+`Sch_467` đi đường này lệch −4 % (test cho 5 %).
 
-### Checklist 6 điểm cần soát khi chạy trên dữ liệu thật
+## 3. Mặt cắt số (`querschnitt.py`)
 
-1. **Độ phủ `petro_hydro_mapping.json`:** Kiểm tra tỷ lệ lớp `unbekannt` trên 4 750 lớp thật trong `boden_schichten.parquet`. Mọi mã Petro chưa có quy tắc phải bổ sung rồi chuyển chuyên gia địa chất ký duyệt (`"_geprueft": true`).
-2. **Chặn `kf` ngoài dải:** Đảm bảo 100 % mẫu `beyer_gueltig == False` hoặc `hazen_gueltig == False` trong `kf_korn.parquet` bị chặn khi `strict_korn=True` và ghi dòng cảnh báo vào cột `warnungen`.
-3. **Phát hiện đoạn có áp (`gespannt`) & kiểm tra UPL:** Rà toàn bộ danh sách đoạn có `situation_gw == "gespannt"` hoặc `upl_ok == False` trong sheet `Berechnung_Ergebnisse` và Mục 5 của file Word `.docx`.
-4. **Đối chiếu chéo `DC_Vergleich`:** Kiểm tra trung vị `|ΔQ%|` và `|ΔR%|` giữa `q_calc_ls` và `q_dc_ls` trên các đoạn đã có kết quả DC-Absenkung trong `trassenabschnitte.parquet`. Nếu một đoạn lệch lớn hơn 20 %, cần kiểm tra:
-   * `drainage_tiefe_m` trong `grabenprofil_overrides.json` có khớp chiều sâu rãnh thực tế trong `.dba` không;
-   * Đoạn đó dùng `Horizontaldrainage` hay `Brunnen`;
-   * Hệ số thấm `kf_verwendet_ms` có đang được nâng bảo thủ so với `kf_gemessen_ms` không.
-5. **Bẫy hậu tố `wh_profil`:** Kiểm tra không có mã `HDD_ANGL_*` nào bị gán nhầm `grabentiefe_m = 4,8 / 5,4 m` (hào `HDD_ANGL` luôn sâu $1{,}80\text{ m}$).
-6. **Cập nhật hình học từ `.dwg`:** Sau khi xuất bảng toạ độ từ AutoCAD (`Rev02_RML_Grabenprofile...dwg`), cập nhật lại `sohlbreite_m` và `n_graeben` trong `config/grabenprofil_overrides.json` và chuyển `"geprueft": true`.
+| Phép kiểm | Kết quả |
+|---|---|
+| Charny (đập đồng nhất, mặt thoáng) | ±1 / 2 / 3 % tuỳ ca |
+| Giếng hoàn chỉnh (Dupuit, đối xứng trục) | ±2 % |
+| Hội tụ lưới, `HE5-WHB-0303` | 48,2 / 49,7 / 50,3 l/s ở ô 0,10 / 0,05 / 0,025 m |
+| Đặt Stauer ở đáy giếng | tái lập công thức DC 1–2 % |
 
----
+## 4. Phát hiện (DC-Absenkung cho Q nhỏ hơn thực tế)
 
-## 3. Nguồn tài liệu kỹ thuật & Tiêu chuẩn Đức đối chiếu
+1. **Lớp thấm mạnh ngay dưới rãnh.** Đèn đỏ khi trong vòng 1 m dưới đáy rãnh có lớp k ≥ 5 × k lớp rãnh. HE5-WHB-0301/0302/0303:
+   DC 2,30 / 1,22 / 2,30 l/s; mặt cắt với mọi lớp 5,0–16,0 / 10,1–27,1 / 17,7–47,5 l/s (kh/kv = 10 … 1).
+   Thêm 0269, 0270, 0305, 0337, 0339, 0340 (k gấp 8–20): đẳng hướng ~2–3 ×, kh/kv = 10 ≈ DC ⇒ đỏ theo quy tắc, độ lớn phụ thuộc dị hướng.
+2. **Giếng khi tầng chứa sâu dưới đáy giếng.** DC chỉ tính tới đáy giếng. Nếu tầng chứa tới 20 m: lời giải dừng cho 3–6 × Q Absenkphase
+   của DC (trung vị 4,7 đẳng hướng, 3,3 với kh/kv = 10); Stauer ở 8 m: ~2 ×. Ba ô RG_MUF của HE5_022_026_030: 25,8–35,3 thay vì 6,0 l/s,
+   59,1–77,6 thay vì 19,0, 20,1–30,7 thay vì 3,8.
+3. **Đoạn ngắn**: hai đầu hở cộng thêm (hai nửa vòng tròn) ⇒ thông tin "Kurzer Abschnitt" khi > 50 % Q.
+4. **Có áp**: UPL ở trạng thái ban đầu. Không đạt và điểm lấy nước nằm trong tầng chứa, giữ được đích ⇒ vàng ("Wasserhaltung vor
+   Erreichen der Aushubtiefe in Betrieb nehmen"); không tới tầng chứa hoặc không đạt đích ⇒ đỏ.
+5. **Thời gian**: Sch_467 (1D, không bổ cập) Q 26 → 10 → 5 l/s sau 1/7/30 ngày; đường 10 cm ~60/160/330 m so với R = 37 m.
 
-### A. Tài liệu & hồ sơ nội bộ trong repo
-* `docs/DC_Absenkung_Methodik.md` — Phương pháp tính dựng lại từ PDF xuất của DC-Absenkung (`Sch_467`, `fid_462`, `Sch_1_33`) và bảng độ nhạy `Prüfungsvergleich_251016.xlsx` (`fid 128, 130, 131, 132`).
-* `docs/Datenerfassung_Plan.md` — Kế hoạch 5 gói dữ liệu (Paket 1–5) và 4 quy ước bắt buộc (§4b.1–4b.4).
-* `docs/Grabenprofil_Katalog.md` — Danh mục 65 mã mặt cắt hào và tự kiểm 42/42 bẫy hậu tố.
+## 5. Kết quả kiểm bảng Planer (15.12.2026, bản chép cục bộ của M:)
 
-### B. Tài liệu chuyên ngành thuỷ địa chất & phần mềm chuẩn Đức
-* **Herth, W. & Arndts, E. (1994):** *Theorie und Praxis der Grundwasserabsenkung* (3., überarbeitete und erweiterte Auflage), Ernst & Sohn, Berlin. (Tài liệu gốc được DC-Absenkung trích dẫn trực tiếp cho phương pháp hạ mực nước ngầm và bán kính ảnh hưởng $R = 1500 \cdot s \cdot \sqrt{k}$ / $3000 \cdot s \cdot \sqrt{k}$.)
-* **Chapman, T. G. (1956):** *Groundwater flow to trenches and wellpoints*, Journal of the Institution of Engineers, Australia, Vol. 28, pp. 275–280. (Cơ sở công thức *Verfahren nach Chapman* cho rãnh thấm ngang / *Sickerschlitz*.)
-* **Beyer, W. (1964):** *Zur Bestimmung der Wasserdurchlässigkeit von Kiesen und Sanden aus der Kornverteilungskurve*, Wasserwirtschaft-Wassertechnik (WWT), 14(6), pp. 165–168. (Dải hiệu lực $1 < U < 20$, $0{,}06 < d_{10} < 0{,}60\text{ mm}$.)
-* **Hazen, A. (1892):** *Some physical properties of sands and gravels*, 24th Annual Report, Massachusetts State Board of Health. (Dải hiệu lực $U < 5$, $0{,}10 < d_{10} < 3{,}00\text{ mm}$.)
-* **DC-Software Doster & Christmann GmbH (München) — DC-Absenkung:** https://www.dc-software.de/
+| Bảng | BMK | Đỏ | Vàng | Không tính | Ghi chú |
+|---|---|---|---|---|---|
+| `20261117_RML_gbm_HE5_022_026_030` (+ 15 model) | 19 | 12 | 4 | 0 | 15 Q tái lập 0,3–6,5 % (0338: −32 %); chiều sâu rãnh cần thiết 0302 = 2,5 m như đội chọn; 0264: Mittelwert 8,8e-08 ≠ Median 8,8e-04 (lỗi chép số) |
+| HE5_015_016_017 (+ 1 model) | 51 | 12 | 13 | 13 | 12 × `WH_2S_RV_ANGL` không có hình học; 0188 hở lớp 8 / 8,5 m; 11 BMK UPL ở trạng thái ban đầu |
+| Bauschheim HE5_018–020 | 29 | 3 | 5 | 3 | 0231, 0241, 0242: lớp chồng nhau (đáy 4,5 m, nóc lớp sau 4 m) |
 
-### C. Tiêu chuẩn DIN / Eurocode & Luật nước tại Đức
-* **DIN EN 1997-1 & DIN 1054 (Bảng A 2.1):** *Baugrund – Sicherheitsnachweise im Erd- und Grundbau* (UPL — đẩy nổi, HYD — phá hoại thuỷ lực, tổ hợp BS-T): https://www.din.de/
-* **DIN 4124:** *Baugruben und Gräben – Böschungen, Verbau, Arbeitsraumbreiten* (hình học hào đào lộ thiên, mái dốc, *Lastfreier Streifen*, khoảng cách an toàn mực nước ngầm $\ge 0{,}50\text{ m}$): https://www.din.de/
-* **DIN 18130-1 / DIN 18196 / DIN EN ISO 14688:** Phân loại đất và xác định hệ số thấm $k_f$: https://www.din.de/
-* **VOB/C — ATV DIN 18305:** *Wasserhaltungsarbeiten* (quy cách kỹ thuật thi công và đo bóc khối lượng thoát nước hố móng): https://www.din.de/
-* **WHG (Wasserhaushaltsgesetz §§ 8–10, § 49):** Luật quản lý tài nguyên nước CHLB Đức (quy định xin phép khai thác/xả thải nước ngầm thi công *Wasserrechtliche Erlaubnis*): https://www.gesetze-im-internet.de/whg_2009/
-* **DWA-A 138 / DWA-Regelwerk (Thấm trả & xử lý nước thải thi công):** https://de.dwa.de/
+Tổng HE5_022_026_030 trên 15 BMK có số: bảng 197,6 l/s, tính lại 199,3; mặt cắt 106,4 (kh/kv = 10) đến 249,0 (đẳng hướng).
+Với lớp đồng nhất quanh rãnh và Stauer 40–50 m (0299, 0300, 0304), công thức cho NHIỀU hơn mặt cắt (≈ 1,4–2,9 ×) ⇒ phía an toàn.
+
+## 6. Giới hạn và điểm còn mở
+
+- **s < 0,20 m**: DC cao hơn tới 30 % (in R = 5 m) mà chưa rõ vì sao; các ca này đèn vàng và nằm ngoài phép thử xu thế.
+- **Stauer** không có trong bảng Planer; model AP dùng 20–50 m. Q của công thức phụ thuộc qua L ≥ 3H. Không có model:
+  nóc lớp đáy kf ≤ 1·10⁻⁶ m/s, không thì max(20 m, đáy mô hình) + ghi chú.
+- `WH_2S_HDD_ANGL_8,0m`: khoảng cách rãnh 43,2 m lệch quy luật `(n − 1)·trục + 5,70`; profil 4S và `RV_ANGL` chưa có hình học.
+- Danh sách FT2 (`trassenabschnitte.parquet`): 1 265/1 717 đoạn không có `rechenwert_m`; ở 301 đoạn sổ ghi `trocken`, số WFA
+  nằm trong cột chữ `wfa_klasse` (ví dụ "2.31") ⇒ sửa ở `extract_trassenabschnitte.py` nếu còn cần danh sách FT2.
+- FT2: chỉ 31 đoạn có tên lỗ khoan ⇒ trạng thái áp "unbekannt" (vàng), không còn âm thầm đổi thành `frei`. Đường FT2 tính
+  một lớp kf, nên không phát hiện lớp thấm mạnh dưới rãnh; đường bảng Planer có đủ lớp.
+- Mặt cắt số: dừng, không bổ cập, không tính đoạn bên cạnh; giếng = giếng thay thế với khoảng cách trung bình (chặn dưới).
+- γ_H 1,35 / 1,80 là BS-P của DIN 1054:2010-12 (BS-T 1,30/1,60); EAU bản mới ghi 1,45 / 1,90 ⇒ phải đối chiếu DIN 1054:2021-04 bản gốc.
+- `petro_hydro_mapping.json` chưa duyệt (`_geprueft: false`).
+
+## 7. Nguồn
+
+- UFC 3-220-05 *Dewatering and Groundwater Control*, Abb. 4-3 và 4-5:
+  <https://buildingcriteria1.tpub.com/ufc_3_220_05/ufc_3_220_050038.htm>, <https://buildingcriteria1.tpub.com/ufc_3_220_05/ufc_3_220_050040.htm>
+- Herth, W. & Arndts, E. (1994): *Theorie und Praxis der Grundwasserabsenkung*, 3. Aufl., Ernst & Sohn (DC-Absenkung trích dẫn).
+- Chapman, T. G. (1956): *Groundwater flow to trenches and wellpoints*, J. Inst. Eng. Australia 28, 275–280.
+- Sichardt (Fassungsvermögen, R = 3000·s·√k), Weyrauch (R theo thời gian), Girinskij (dòng có áp/không áp).
+- Charny (Dupuit–Forchheimer đập đồng nhất) cho kiểm chứng lời giải số.
+- DIN 1054 / DIN EN 1997-1 (UPL, HYD), DIN 4124 (hào, khoảng an toàn 0,50 m), DIN 18130-1 (kf), WHG §§ 8–10.
+- EAU 2012 E 0-1 và EAU bản mới (γ_H), đọc qua trích đoạn.
+- DC-Software Doster & Christmann GmbH, DC-Absenkung: <https://www.dc-software.de/>
+- Nội bộ: `1_MONITORING_MANAGE/downloads/DC Absenkung/` (PDF, sổ, bản vẽ); M: `15_Berechnung/02_Bauwasserhaltung/03_…/4_Berechnung_FT2/`
+  (958 model) và `07_Bauwasserhaltung_Ausfuehrungsplanung/03_Bauwasserberechnung/` (bảng Planer, model AP, Konverter).

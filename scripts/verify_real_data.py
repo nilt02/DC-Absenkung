@@ -1,18 +1,14 @@
 #!/usr/bin/env python
-"""Kiểm thử hồi quy trực tiếp trên dữ liệu THẬT trong config/*.parquet.
+"""Kiểm hồi quy trên dữ liệu THẬT trong ``config/*.parquet`` (danh sách FT2 + BoMe).
 
-Chạy trên máy cục bộ (có cài ``pyarrow``):
-    python scripts/verify_real_data.py
-    python scripts/verify_real_data.py --apply   # xuất thêm báo cáo đối chiếu vào reports/
+    python scripts/verify_real_data.py                 # chỉ in số
+    python scripts/verify_real_data.py --querschnitt   # thêm mặt cắt số (chậm hơn)
+    python scripts/verify_real_data.py --apply         # xuất reports/Verifikation_Echtdaten.{xlsx,docx,md}
 
-Kiểm tra 6 tiêu chí bắt buộc trên toàn bộ 1 717 đoạn tuyến & 4 750 lớp địa tầng BoMe V3:
-1. Tỷ lệ phủ phân loại Petro (``petro_hydro_mapping.json``) trên ``boden_schichten.parquet``.
-2. Tỷ lệ chặn chính xác các giá trị Beyer/Hazen ngoài dải trên ``kf_korn.parquet``.
-3. Tỷ lệ ghép hình học ``wh_profil`` qua ``canonical`` + ``grabenprofil_overrides.json``.
-4. Số đoạn phát hiện có áp (``gespannt``) và vi phạm đẩy nổi UPL (DIN 1054).
-5. Thống kê sai số đối chiếu (median, P75, max |ΔQ%| và |ΔR%|) giữa code Python và
-   kết quả DC-Absenkung đã có sẵn trong ``trassenabschnitte.parquet`` (cột ``q_ls``, ``reichweite_m``).
-6. Bảo đảm mọi báo cáo sinh ra đều chứa cảnh báo ``ENTWURF``.
+In: quy mô dữ liệu, độ phủ ``petro_hydro_mapping.json``, nguồn hình học, trạng thái, áp lực, UPL, đèn,
+và độ lệch với Q/R mà sổ FT2 đã ghi (``trassenabschnitte.parquet``: ``q_ls``, ``reichweite_m``).
+Độ lệch ở đây gồm cả đầu vào khác nhau (kf, Stauer từ lỗ khoan ≠ model) — phép thử công thức với đúng
+đầu vào của model nằm ở ``tests/test_referenzfaelle.py``.
 """
 
 from __future__ import annotations
@@ -21,7 +17,6 @@ import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -30,7 +25,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calc_wasserhaltung import run_batch_calculation  # noqa: E402
 from dc_absenkung.constants import CONFIG_DIR, REPORTS_DIR  # noqa: E402
 from dc_absenkung.reporting import (  # noqa: E402
-    build_qa_tables,
     collect_entwurf_warnings,
     export_docx_report,
     export_excel_report,
@@ -47,10 +41,14 @@ from dc_absenkung.utils import use_utf8_stdout  # noqa: E402
 use_utf8_stdout()
 
 
+def _verteilung(s: pd.Series) -> str:
+    return ", ".join(f"{k}: {v}" for k, v in s.value_counts(dropna=False).items())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--apply", action="store_true", help="xuất báo cáo đối chiếu thật vào reports/")
-    ap.add_argument("--fdm-limit", type=int, default=15, help="số đoạn chạy kiểm chứng chéo 2D FDM")
+    ap.add_argument("--apply", action="store_true", help="Berichte nach reports/ schreiben")
+    ap.add_argument("--querschnitt", action="store_true", help="mit numerischem Querschnitt")
     args = ap.parse_args()
 
     try:
@@ -58,64 +56,41 @@ def main() -> int:
         schichten = pd.read_parquet(CONFIG_DIR / "boden_schichten.parquet")
         kf_korn = pd.read_parquet(CONFIG_DIR / "kf_korn.parquet")
     except ImportError:
-        print("Thiếu pyarrow/fastparquet. Cài đặt bằng: pip install pyarrow", file=sys.stderr)
+        print("pyarrow fehlt: pip install pyarrow", file=sys.stderr)
         return 2
 
-    katalog = load_grabenprofil_katalog()
-    overrides = load_grabenprofil_overrides()
     mapping = load_petro_mapping()
     entw = collect_entwurf_warnings(CONFIG_DIR)
+    print(f"Abschnitte {len(trassen)}, Schichten {len(schichten)}, Körnungsproben {len(kf_korn)}")
+    einheiten = pd.Series([classify_layer(r.petro, r.hauptanteil, mapping)[0] for r in schichten.itertuples()])
+    print(f"Petro-Zuordnung: {100 * (einheiten != 'unbekannt').mean():.1f} % zugeordnet ({_verteilung(einheiten)})")
 
-    print("=== KIỂM THỬ TRÊN DỮ LIỆU THẬT RHEIN-MAIN-LINK ===\n")
-    print(f"1. Quy mô dữ liệu: trassen={len(trassen)}, schichten={len(schichten)}, kf_korn={len(kf_korn)}")
-
-    # Kiểm độ phủ phân loại Petro
-    units = [
-        classify_layer(r.get("petro"), r.get("hauptanteil"), mapping)[0]
-        for _, r in schichten.iterrows()
-    ]
-    u_ser = pd.Series(units).value_counts()
-    mapped_pct = 100.0 * (len(units) - u_ser.get("unbekannt", 0)) / max(len(units), 1)
-    print(f"2. Độ phủ petro_hydro_mapping.json: {mapped_pct:.1f}% ({u_ser.to_dict()})")
-
-    # Chạy tính toán hàng loạt trên toàn tuyến
-    res_df = run_batch_calculation(
-        trassen, schichten, kf_korn, katalog, overrides, mapping,
-        run_fdm=True, fdm_limit=args.fdm_limit,
+    df = run_batch_calculation(
+        trassen, schichten, kf_korn, load_grabenprofil_katalog(), load_grabenprofil_overrides(), mapping,
+        querschnitt=args.querschnitt,
     )
-    qa = build_qa_tables(res_df)
+    print(f"Geometrie aus   : {_verteilung(df.geometrie_quelle)}")
+    print(f"Status          : {_verteilung(df.status_berechnet)}")
+    print(f"Spannungszustand: {_verteilung(df.situation_gw)}")
+    print(f"Auftrieb nicht nachgewiesen: {int((df.upl_ok == False).sum())}")  # noqa: E712
+    print(f"Ampel           : {_verteilung(df.ampel)}")
 
-    print(f"3. Nguồn hình học : {res_df['geometrie_quelle'].value_counts().to_dict()}")
-    print(f"4. Trạng thái tính: {res_df['status_berechnet'].value_counts().to_dict()}")
-    print(f"5. GW-Situation   : {res_df['situation_gw'].value_counts().to_dict()}")
-    n_upl_fail = int((res_df["upl_ok"] == False).sum())  # noqa: E712
-    print(f"   Vi phạm UPL    : {n_upl_fail} đoạn")
-
-    comp = qa["dc_vergleich"]
-    print(f"\n6. Đối chiếu chéo với DC-Absenkung: {len(comp)} đoạn có đủ Q_DC & Q_calc")
-    if not comp.empty:
-        dq_abs = comp["delta_q_pct"].abs().dropna()
-        dr_abs = comp["delta_r_pct"].abs().dropna()
-        if not dq_abs.empty:
-            print(
-                f"   |ΔQ%| : median={dq_abs.median():.1f}% | P75={dq_abs.quantile(0.75):.1f}% | "
-                f"max={dq_abs.max():.1f}%"
-            )
-        if not dr_abs.empty:
-            print(
-                f"   |ΔR%| : median={dr_abs.median():.1f}% | P75={dr_abs.quantile(0.75):.1f}% | "
-                f"max={dr_abs.max():.1f}%"
-            )
+    v = df[df.q_dc_ls.notna() & df.q_calc_ls.notna() & (df.q_dc_ls > 0)]
+    print(f"\nVergleich mit den FT2-Büchern: {len(v)} Abschnitte mit Q")
+    for spalte, name in (("delta_q_pct", "Q"), ("delta_r_pct", "R")):
+        a = v[spalte].abs().dropna()
+        if not a.empty:
+            print(f"  |Δ{name}|: Median {a.median():.1f} %, p90 {a.quantile(0.9):.1f} %, max {a.max():.0f} %")
+    if not v.empty:
+        print(f"  Summe Q: nachgerechnet {v.q_calc_ls.sum():.0f} l/s, Bücher {v.q_dc_ls.sum():.0f} l/s")
 
     if not args.apply:
-        print("\nDRY-RUN — thêm --apply để xuất reports/Verifikation_Echtdaten.{xlsx,docx,md}.")
+        print("\nNichts geschrieben (--apply schreibt reports/Verifikation_Echtdaten.*).")
         return 0
-
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    export_excel_report(res_df, REPORTS_DIR / "Verifikation_Echtdaten.xlsx", entwurf_warnings=entw, title="Verifikation auf Echtdaten (RML)")
-    export_docx_report(res_df, REPORTS_DIR / "Verifikation_Echtdaten.docx", entwurf_warnings=entw, title="Báo cáo Kiểm chứng Dữ liệu Thật (Rhein-Main-Link)")
-    export_markdown_report(res_df, REPORTS_DIR / "Verifikation_Echtdaten.md", entwurf_warnings=entw, title="Kiểm chứng Dữ liệu Thật — Bauwasserhaltung")
-    print(f"\nĐã xuất bộ báo cáo Verifikation_Echtdaten vào {REPORTS_DIR}")
+    titel = "Bauwasserhaltung – Verifikation auf Echtdaten (Feintrassierung Stufe 2)"
+    for exporter, endung in ((export_excel_report, "xlsx"), (export_docx_report, "docx"), (export_markdown_report, "md")):
+        p = exporter(df, REPORTS_DIR / f"Verifikation_Echtdaten.{endung}", entwurf_warnings=entw, title=titel)
+        print(p)
     return 0
 
 
