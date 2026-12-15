@@ -71,6 +71,7 @@ data_raw/  reports/   # GITIGNORED
 |---|---|
 | [docs/Verifikation_und_Quellen.md](docs/Verifikation_und_Quellen.md) | Mọi phép kiểm chứng, cả kết quả xấu; giới hạn; điểm còn mở; nguồn |
 | [docs/Berechnung_Plan.md](docs/Berechnung_Plan.md) | Kiến trúc tính, quy tắc đèn, các quyết định |
+| [docs/Offene_Punkte.md](docs/Offene_Punkte.md) | Vấn đề còn mở, chờ quyết định, lỗi dữ liệu bảng Planer |
 | [docs/DC_Absenkung_Methodik.md](docs/DC_Absenkung_Methodik.md) | Phương pháp DC-Absenkung: quan sát 08/2026 + công thức giải mã 12/2026 (§8) |
 | [docs/Grabenprofil_Katalog.md](docs/Grabenprofil_Katalog.md) | Mã mặt cắt hào và cách giải mã tên |
 | [docs/Datenerfassung_Plan.md](docs/Datenerfassung_Plan.md) | Kế hoạch thu thập số liệu (giai đoạn A–B) |
