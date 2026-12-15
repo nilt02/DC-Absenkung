@@ -33,10 +33,10 @@ Hai đường dùng **một** hàm tính để không bao giờ ra hai con số 
 
 | Đèn | Khi nào |
 |---|---|
-| **rot** | lớp k ≥ 5 × k lớp rãnh trong vòng 1 m dưới đáy rãnh; mặt cắt kh/kv = 10 ≥ 2 × Q công thức; tầng chứa sâu dưới đáy giếng; rãnh quá nông; rãnh không tới tầng chứa có áp; UPL không đạt mà điểm lấy nước không giải trừ được |
-| **gelb** | mực nước < 0,20 m trên đích; trạng thái áp không biết; hình học suy từ profil cùng loại; UPL không đạt nhưng hạ nước trong tầng chứa giải trừ được; bảng/model lệch nhau (GW > 1 cm, chiều dài > 6 cm, kf > 1 %); kf Mittelwert/Median ngoài 10–90 %; tính lại lệch bảng > 10 % |
+| **rot** | lớp k ≥ 5 × k lớp rãnh trong vòng 1 m dưới đáy rãnh; giếng xuyên vào lớp k ≥ 5 × kf công thức (kf ở đích + 0,5 m), xét tới 1 m dưới đáy giếng; mặt cắt kh/kv = 10 ≥ 2 × Q công thức (rãnh và giếng); rãnh quá nông (mực nước ở điểm kiểm không xuống tới đích); rãnh không tới tầng chứa có áp; UPL không đạt mà điểm lấy nước không giải trừ được |
+| **gelb** | mực nước < 0,20 m trên đích; trạng thái áp không biết; hình học suy từ profil cùng loại; tầng chứa sâu hơn đáy giếng > 1 m (dòng từ dưới lên không có trong công thức; độ lớn do mặt cắt quyết định, đỏ khi ≥ 2 ×); Sichardt vượt; đích hạ ở/dưới Stauer; mặt cắt không tính được hoặc không hội tụ sạch (chưa hội tụ hoặc sai số cân bằng ≥ 1 %); UPL không đạt nhưng hạ nước trong tầng chứa giải trừ được; bảng/model lệch nhau (GW > 1 cm, chiều dài > 6 cm, kf > 1 %); kf Mittelwert/Median ngoài 10–90 %; tính lại lệch bảng > 10 %; bảng ghi 0 l/s mà tính lại có nước |
 | **grün** | đã tính, không có điều trên |
-| **grau** | không tính được (thiếu mực nước, hình học, lớp hở/chồng) — câu giải thích nói vì sao |
+| **grau** | không tính được (thiếu mực nước, hình học, lớp hở/chồng; trạng thái `kein_profil` không vào số "berechnet") — câu giải thích nói vì sao |
 
 `info` (ví dụ "Kurzer Abschnitt", "Stauer angesetzt") chỉ ghi chú, không đổi đèn.
 

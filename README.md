@@ -44,7 +44,7 @@ python scripts/extract_dc_modelle.py --apply
 python scripts/extract_boden_parameters.py --apply
 python scripts/extract_trassenabschnitte.py --apply
 
-# Kiểm thử (48 test, ~2 s)
+# Kiểm thử (55 test, ~2 s)
 python -m unittest discover -s tests
 ```
 

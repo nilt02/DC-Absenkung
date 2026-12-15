@@ -11,6 +11,7 @@ lọc ngập cần thiết = q_i / (2·π·r·√k/15), nên Σq của ca giến
 
 from __future__ import annotations
 
+import math
 import struct
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -145,6 +146,8 @@ def lese_contents(b: bytes) -> DcModell:
         r.i += 12
         x, y, d, t, a, h = (r.dbl() for _ in range(6))
         r.i += 8
+        # −99999 = trường để trống trong DC (gặp ở h_filter_m, 8 model FT2).
+        x, y, d, t, a, h = (math.nan if v == _NA else v for v in (x, y, d, t, a, h))
         brunnen.append(Brunnen(name, x, y, d, t, a, h))
 
     p0 = r.i

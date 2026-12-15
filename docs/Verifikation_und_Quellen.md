@@ -78,6 +78,26 @@ tổng 4 933 / 5 075 l/s; giếng trung vị 9,6 %, p90 23 %, tổng 602 / 599 l
 Tổng HE5_022_026_030 trên 15 BMK có số: bảng 197,6 l/s, tính lại 199,3; mặt cắt 106,4 (kh/kv = 10) đến 249,0 (đẳng hướng).
 Với lớp đồng nhất quanh rãnh và Stauer 40–50 m (0299, 0300, 0304), công thức cho NHIỀU hơn mặt cắt (≈ 1,4–2,9 ×) ⇒ phía an toàn.
 
+### Review độc lập (15.12.2026)
+
+Gemini 4 Neon (High) qua agy, chỉ đọc, trên diff `af3a346..902cae8`. Mỗi điểm được tái hiện trước khi sửa; test ở
+`tests/test_grenzfaelle.py` (7 ca, tổng 55 test).
+
+| # | Phát hiện | Kiểm | Xử lý |
+|---|---|---|---|
+| F1 | Báo cáo dừng (`KeyError delta_q_pct`) khi không BMK nào có Q bảng; bảng 0 l/s không bị báo | tái hiện | sắp xếp chỉ khi có cột; 0 l/s mà tính lại > 0 ⇒ vàng |
+| F2 | Rãnh/giếng dưới Stauer (ví dụ Stauer 3,956 m, giếng làm tròn 4,0 m) làm mặt cắt dừng cả đoạn | tái hiện | điểm lấy nước cắt ở Stauer; độ sâu giếng chọn không vượt Stauer; lỗi mặt cắt ⇒ vàng, không mất Q công thức |
+| F3 | Giếng xuyên vào lớp thấm gấp 100 chỉ vàng khi tắt mặt cắt | tái hiện (kf 1e-5 / 1e-3, sâu 5,4 m) | quy tắc đỏ mới theo hệ số k (bảng §3 Berechnung_Plan) |
+| F4 | "Rinne zu flach: 2,40 m nötig, Sohle 2,40 m" — câu tự mâu thuẫn | tái hiện | câu nêu mực nước cần ở rãnh; không có cảnh báo DC mà điểm kiểm không tới đích ⇒ đỏ kèm mực nước |
+| F5 | `"nan"`/`inf` đọc thành số; Aquifer-OK NaN thành có áp | tái hiện | `_zahl` trả None; NaN ⇒ không biết |
+| F6 | Cột Q không ghi l/s; dò khối lớp vượt 7 cột | không có ở 3 bố cục đã biết | kiểm đơn vị (dừng với lỗi rõ), dò giới hạn 7 cột |
+| F7 | Tiêu chí hội tụ của mặt cắt chấp nhận khi bước kr còn dư | đúng một phần: Q ổn định (13,7093 l/s ở 103/200/500 vòng; 0303 và Sch_467 như nhau với tiêu chí chặt) | giữ tiêu chí; `konvergiert`/`bilanzfehler` ra đèn vàng |
+| F8 | Biên: `dc_einschritt` khi rãnh trên GW; epsilon ranh lớp; hở ≤ 1 cm; `-99999` trong `.dba` | tái hiện (190 ô `h_filter_m` ở 8 model) | kẹp, epsilon, khe ≤ 1 cm nối liền, `-99999` ⇒ NaN |
+
+Chạy lại sau sửa: ba bảng Planer cùng số đèn như trên; chỉ "davon berechnet" của HE5_015_016_017 từ 49 xuống 37
+(12 `RV_ANGL` không hình học trước đây bị đếm là đã tính). Danh sách FT2: `berechnen` 400, `kein_profil` 91 (trước 401 / 90),
+đèn không đổi (grau 1 297, gelb 389, grün 20, rot 11).
+
 ## 6. Giới hạn và điểm còn mở
 
 - **s < 0,20 m**: DC cao hơn tới 30 % (in R = 5 m) mà chưa rõ vì sao; các ca này đèn vàng và nằm ngoài phép thử xu thế.

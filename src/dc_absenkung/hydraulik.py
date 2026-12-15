@@ -243,8 +243,8 @@ def berechne_sickerschlitz(
         dc_einschritt: cách DC làm khi model có NHIỀU hào: mức dâng ở tim chỉ tính một lần từ mực nước
             = đáy rãnh, không lặp. Chỉ dùng để đối chiếu với hồ sơ cũ; Q cao hơn khi rãnh sâu.
     """
-    if laenge_m <= 0 or kf_ms <= 0:
-        raise ValueError("laenge_m und kf_ms müssen > 0 sein")
+    if not (laenge_m > 0 and kf_ms > 0 and math.isfinite(laenge_m) and math.isfinite(kf_ms)):
+        raise ValueError("laenge_m und kf_ms müssen endliche Zahlen > 0 sein")
     if n_rinnen not in (1, 2):
         raise ValueError("n_rinnen muss 1 oder 2 sein")
     h = stauer_m_ugok - gw_m_ugok
@@ -273,7 +273,7 @@ def berechne_sickerschlitz(
     if dc_einschritt and n_rinnen == 2:
         if rinnentiefe_m is None:
             raise ValueError("dc_einschritt braucht rinnentiefe_m")
-        s = s_ziel + _anstieg_mitte(max(rinnentiefe_m - gw_m_ugok, 0.0), h, kf_ms, C1C2_DC)
+        s = s_ziel + _anstieg_mitte(min(max(rinnentiefe_m - gw_m_ugok, 0.0), h), h, kf_ms, C1C2_DC)
     else:
         s = loese(C1C2_DC)
     s_sicher = max(s, loese(C1C2_SICHER))
@@ -305,7 +305,7 @@ def berechne_sickerschlitz(
         z_mitte = gw_m_ugok + s - anstieg
         if dc_einschritt:
             # DC in mực nước tim như khi rãnh hút cạn tới đáy (h0 = 0), dù Q tính với s ở trên.
-            s_t = max(rinnentiefe_m - gw_m_ugok, 0.0)
+            s_t = min(max(rinnentiefe_m - gw_m_ugok, 0.0), h)
             z_mitte = rinnentiefe_m - _anstieg_mitte(s_t, h, kf_ms, C1C2_DC)
         a = 0.5 * rinnenabstand_m if rinnenabstand_m else None
         u = min(1.0, randabstand_m / a) if a else 1.0
@@ -389,7 +389,7 @@ def berechne_mehrbrunnenanlage(
         stauer_m_ugok: chỉ để cảnh báo khi tầng chứa còn tiếp tục dưới đáy giếng.
         aquifer_ok_m_ugok: nóc tầng chứa; thấp hơn ``gw_m_ugok`` ⇒ tính có áp.
     """
-    if kf_ms <= 0 or len(brunnen_xy) == 0:
+    if not (kf_ms > 0 and math.isfinite(kf_ms)) or len(brunnen_xy) == 0:
         raise ValueError("kf_ms > 0 und mindestens ein Brunnen erforderlich")
     h = brunnentiefe_m - gw_m_ugok
     s = aushubtiefe_m + sicherheitsabstand_m - gw_m_ugok
@@ -451,8 +451,6 @@ def waehle_brunnentiefe(
         except ValueError:
             continue
         if erg.reserve_m >= 0:
-            tiefe = min(start + i * schritt_m + zuschlag_m, stauer_m_ugok)
-            return berechne_mehrbrunnenanlage(
-                brunnentiefe_m=round(tiefe, 2), stauer_m_ugok=stauer_m_ugok, **anlage
-            )
+            tiefe = min(round(start + i * schritt_m + zuschlag_m, 2), stauer_m_ugok)
+            return berechne_mehrbrunnenanlage(brunnentiefe_m=tiefe, stauer_m_ugok=stauer_m_ugok, **anlage)
     return None

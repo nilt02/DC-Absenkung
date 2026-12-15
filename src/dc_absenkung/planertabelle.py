@@ -82,14 +82,15 @@ def _zahl(v: Any) -> float | None:
     if v is None or isinstance(v, bool):
         return None
     if isinstance(v, (int, float)):
-        return None if math.isnan(v) else float(v)
+        return float(v) if math.isfinite(v) else None
     t = _text(v).replace(",", ".")
     if t in _LEER:
         return None
     try:
-        return float(t)
+        x = float(t)
     except ValueError:
         return None
+    return x if math.isfinite(x) else None
 
 
 def _zelle(z: tuple, j: int | None) -> Any:
@@ -133,6 +134,9 @@ def lese_planertabelle(pfad: str | Path, blatt: str | None = None) -> list[Plane
         "drainagentiefe_m": beginnt("Drainagentiefe"), "q_ls": beginnt("Entnahmemenge Gesamt"),
         "reichweite_m": beginnt("Reichweite"),
     }
+    # Đơn vị phải là l/s (ba bố cục đã biết); đơn vị khác thì KHÔNG đọc thay vì đọc sai 86,4 lần.
+    if sp["q_ls"] is not None and "l/s" not in beschr[sp["q_ls"]]:
+        raise ValueError(f"{pfad.name}: Spalte „{beschr[sp['q_ls']]}“ nicht in l/s")
     fehlt = [n for n in ("bmk", "wh_profil", "laenge_m", "hgw5_m_ugok") if sp[n] is None]
     if fehlt:
         raise ValueError(f"{pfad.name}: Spalten fehlen: {', '.join(fehlt)}")
@@ -142,7 +146,7 @@ def lese_planertabelle(pfad: str | Path, blatt: str | None = None) -> list[Plane
         if t != "Geologie":
             continue
         b = {"geologie": j}
-        for jj in range(j + 1, min(j + 8, len(kopf))):
+        for jj in range(j + 1, min(j + 7, len(kopf))):  # khối lớp = 7 cột
             u = kopf[jj]
             if u == "Geologie":
                 break
@@ -190,9 +194,11 @@ def schichten_der_zeile(z: PlanerZeile, kf: str = "mittelwert") -> list[tuple[fl
         out.append((s.von_m, s.bis_m, k))
     if not out:
         raise ValueError("Untergrundmodell ohne Schichten")
-    for (_, uk, _), (ok, _, _) in zip(out, out[1:]):
+    for i in range(1, len(out)):
+        uk, (ok, bis, k) = out[i - 1][1], out[i]
         if abs(uk - ok) > 0.01:
             raise ValueError(f"Schichten nicht lückenlos: Unterkante {uk:g} m, nächste Oberkante {ok:g} m")
+        out[i] = (uk, bis, k)  # lệch ≤ 1 cm: nối liền, mặt cắt số không chịu khe hở
     return out
 
 
@@ -237,6 +243,7 @@ def pruefe_zeile(
         bmk=z.bmk, sektion=z.sektion, wh_profil=z.wh_profil, laenge_m=_nan(z.laenge_m), szenario="HGW5",
         rechenwert_m=_nan(z.hgw5_m_ugok), mgw_m_ugok=_nan(z.mgw_m_ugok), q_dc_ls=_nan(z.q_ls),
         r_dc_m=_nan(z.reichweite_m), rinnentiefe_tabelle_m=_nan(z.drainagentiefe_m), excel_zeile=z.excel_zeile,
+        delta_q_pct=math.nan,
     )
     geom: GrabenGeometrie = resolve_graben_geometrie(z.wh_profil, katalog, None, modelle, stand="AP")
     if z.sohlentiefe_m:
@@ -300,6 +307,8 @@ def pruefe_zeile(
                 e.melde(f"Nachrechnung {e.q_ls:.2f} l/s weicht um {100 * delta:+.0f} % von der Tabelle ({z.q_ls:.2f} l/s) ab.", "gelb")
         elif e.q_ls == 0 and z.q_ls > 0:
             e.melde(f"Nachrechnung trocken, Tabelle {z.q_ls:.2f} l/s.", "gelb")
+        elif z.q_ls <= 0 < e.q_ls:
+            e.melde(f"Tabelle 0 l/s, nachgerechnet {e.q_ls:.2f} l/s.", "gelb")
     elif e.status == "berechnen" and e.q_ls > 0 and (z.berechnung_notwendig or "").lower() == "nein":
         e.melde(f"Tabelle: keine Berechnung notwendig; nachgerechnet {e.q_ls:.2f} l/s.", "gelb")
 
@@ -347,7 +356,7 @@ def _vergleiche_modell(e: AbschnittErgebnis, z: PlanerZeile, m: DcModell, sch: l
     if m.rinne is not None and z.laenge_m and abs(m.rinne.laenge_m - z.laenge_m) > LAENGE_TOL_M:
         e.melde(f"DC-Modell: Rinnenlänge {m.rinne.laenge_m:.1f} m, Tabelle {z.laenge_m:.1f} m.", "gelb")
     if m.schichten and tiefe:
-        k_m = next((s.k_ms for s in m.schichten if s.unterkante_m >= tiefe), m.schichten[-1].k_ms)
-        k_t = next((k for ok, uk, k in sch if uk >= tiefe), sch[-1][2])
+        k_m = next((s.k_ms for s in m.schichten if s.unterkante_m >= tiefe - 1e-9), m.schichten[-1].k_ms)
+        k_t = next((k for ok, uk, k in sch if uk >= tiefe - 1e-9), sch[-1][2])
         if abs(k_m / k_t - 1.0) > KF_TOL:
             e.melde(f"DC-Modell: kf der Rinnenschicht {k_m:.1e} m/s, Tabelle (Mittelwert) {k_t:.1e} m/s.", "gelb")

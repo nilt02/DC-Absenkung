@@ -157,7 +157,9 @@ def berichtstabellen(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
         )
     v = d[d["q_dc_ls"].notna() & d["q_calc_ls"].notna()] if "q_dc_ls" in d else d.iloc[:0]
     if not v.empty:
-        tabellen["Vergleich DC"] = _deutsch(v.sort_values("delta_q_pct", key=lambda s: s.abs(), ascending=False))
+        if "delta_q_pct" in v:
+            v = v.sort_values("delta_q_pct", key=lambda s: s.abs(), ascending=False)
+        tabellen["Vergleich DC"] = _deutsch(v)
     return tabellen
 
 

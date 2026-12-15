@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 from . import hydraulik as hy
 from .geotechnik import nachweis_auftrieb_upl
-from .querschnitt import k_aequivalent, loese_querschnitt, pruefe_schichtwechsel
+from .querschnitt import WECHSEL_FAKTOR, WECHSEL_TIEFE_M, k_aequivalent, loese_querschnitt, pruefe_schichtwechsel
 from .stratigraphy import GrabenGeometrie
 
 #: kf ≤ trị số này coi là lớp phủ ít thấm (DIN 18130: "schwach durchlässig" trở xuống).
@@ -24,6 +24,8 @@ BRUNNEN_RANDABSTAND_M = 0.70
 BRUNNENSCHRITT_M = 3.0
 #: Q số / Q công thức từ mức này trở lên ⇒ cờ đỏ.
 FAKTOR_ROT = 2.0
+#: Sai số cân bằng của mặt cắt số từ mức này trở lên ⇒ chỉ coi là số tham khảo.
+BILANZ_GRENZE = 0.01
 
 Schichten = list[tuple[float, float, float]]
 
@@ -88,6 +90,10 @@ def berechne_abschnitt(
         stauer_m_ugok: đáy tầng chứa; lớp cuối ngắn hơn thì được kéo dài tới đây.
         aquifer_ok_m_ugok: nóc tầng chứa. ``None`` = không biết ⇒ tính "frei" và GHI RÕ là không biết.
     """
+    if aquifer_ok_m_ugok is not None and not math.isfinite(aquifer_ok_m_ugok):
+        aquifer_ok_m_ugok = None
+    if gw_m_ugok is not None and not math.isfinite(gw_m_ugok):
+        gw_m_ugok = None
     status, _ = hy.klassifiziere_abschnitt(gw_m_ugok, geom.grabentiefe_m, sicherheitsabstand_m=sicherheitsabstand_m)
     e = AbschnittErgebnis(status=status)
     if status == "trocken":
@@ -99,6 +105,7 @@ def berechne_abschnitt(
         return e
     assert gw_m_ugok is not None and geom.grabentiefe_m is not None
     if geom.geometrie_quelle == "unvollstaendig" or not laenge_m or math.isnan(laenge_m):
+        e.status = "kein_profil"
         e.melde("Geometrie oder Länge fehlt: nicht berechnet.")
         return e
     e.ampel = "gruen"
@@ -152,14 +159,22 @@ def berechne_abschnitt(
     if wechsel.auffaellig:
         e.melde(wechsel.hinweis, "rot")
     if querschnitt and wirk is not None:
-        e.q_2d_ls, e.q_2d_aniso_ls = wirk(1.0), wirk(KH_ZU_KV)
-        if e.q_2d_aniso_ls >= FAKTOR_ROT * e.q_ls:
-            e.melde(
-                f"Querschnitt mit allen Schichten: {e.q_2d_aniso_ls:.1f} bis {e.q_2d_ls:.1f} l/s statt {e.q_ls:.1f} l/s.", "rot"
-            )
+        try:
+            laeufe = [wirk(1.0), wirk(KH_ZU_KV)]
+        except ValueError as exc:
+            e.melde(f"Querschnitt nicht berechnet: {exc}", "gelb")
+        else:
+            (e.q_2d_ls, *_), (e.q_2d_aniso_ls, *_) = laeufe
+            if not all(konv and bilanz < BILANZ_GRENZE for _q, konv, bilanz in laeufe):
+                e.melde("Querschnitt nicht sauber konvergiert: Werte nur als Anhalt.", "gelb")
+            if e.q_2d_aniso_ls >= FAKTOR_ROT * e.q_ls:
+                e.melde(
+                    f"Querschnitt mit allen Schichten: {e.q_2d_aniso_ls:.1f} bis {e.q_2d_ls:.1f} l/s statt {e.q_ls:.1f} l/s.", "rot"
+                )
     oben = max(gw_m_ugok, aquifer_ok_m_ugok or 0.0)
-    t_m2s = k_aequivalent(schichten, oben, stauer_m_ugok) * (stauer_m_ugok - oben)
-    e.reichweite_30d_m = hy.instationaer(ziel - gw_m_ugok, t_m2s, hy.ANNAHME_SPEICHERKOEFFIZIENT, 30.0)[2]
+    if stauer_m_ugok > oben:
+        t_m2s = k_aequivalent(schichten, oben, stauer_m_ugok) * (stauer_m_ugok - oben)
+        e.reichweite_30d_m = hy.instationaer(ziel - gw_m_ugok, t_m2s, hy.ANNAHME_SPEICHERKOEFFIZIENT, 30.0)[2]
     e.q_je_m_ls = e.q_ls / laenge_m
     return e
 
@@ -182,11 +197,17 @@ def _rinne(e, geom, laenge, gw, schichten, stauer, aq_ok, sicher, stand):
     e.q_ls = e.q_halten_ls = r.q_ls
     e.q_sicher_ls, e.reichweite_m, e.absenkung_m = r.q_sicher_ls, r.reichweite_m, r.absenkung_rinne_m
     e.wasserstand_entnahme_m, e.wasserstand_mitte_m, e.entnahmetiefe_m = r.wasserstand_rinne_m_ugok, r.wasserstand_mitte_m_ugok, tiefe
-    if r.wasserstand_rinne_m_ugok > tiefe + 1e-6 or not r.absenkziel_erreicht:
-        e.melde(f"Rinne zu flach: Wasserstand in der Rinne {gw + r.absenkung_rinne_m:.2f} m nötig, Sohle {tiefe:.2f} m.", "rot")
+    # Hydraulik cắt s ở đáy rãnh ⇒ câu của nó mang mực nước CẦN, không lấy lại từ s đã cắt.
+    flach = [w for w in r.warnungen if w.startswith("Rinne zu flach")]
+    auf_stauer = any(w.startswith("Absenkziel liegt am oder unter dem Stauer") for w in r.warnungen)
+    for w in flach:
+        e.melde(w, "rot")
+    if not flach and not auf_stauer and not r.absenkziel_erreicht:
+        e.melde(f"Rinne zu flach: Absenkziel {r.absenkziel_m_ugok:.2f} m am Kontrollpunkt nicht erreicht "
+                f"(Wasserstand {min(r.wasserstand_mitte_m_ugok, r.wasserstand_rand_m_ugok):.2f} m u. GOK).", "rot")
     for w in r.warnungen:
         if not w.startswith(("Rinne zu flach", "Wasserstand weniger")):
-            e.melde(w)
+            e.melde(w, "gelb" if w.startswith("Absenkziel liegt am oder unter dem Stauer") else "info")
     halb = 0.5 * geom.rinnenabstand_m if n == 2 and geom.rinnenabstand_m else max(geom.randabstand_m, 0.5)
     e.q_stirn_ls = hy.stirnzufluss_ls(r.absenkung_rinne_m, r.h_aquifer_m, e.kf_ms, halb)
     if e.q_stirn_ls > 0.5 * e.q_ls:
@@ -194,12 +215,15 @@ def _rinne(e, geom, laenge, gw, schichten, stauer, aq_ok, sicher, stand):
     keq = k_aequivalent(schichten, gw, stauer)
     rand = max(1500.0 * r.absenkung_rinne_m * math.sqrt(keq), 3.0 * (stauer - gw))
 
-    def zwei_d(aniso: float) -> float:
-        return x * loese_querschnitt(
-            schichten=schichten, gw_m_ugok=gw, stauer_m_ugok=stauer, entnahmetiefe_m=tiefe,
-            wasserstand_entnahme_m_ugok=r.wasserstand_rinne_m_ugok, randabstand_m=rand,
+    def zwei_d(aniso: float) -> tuple[float, bool, float]:
+        # Rãnh sâu hơn Stauer: trong mặt cắt đặt rãnh ở đáy tầng chứa (hút cạn cả tầng).
+        t2 = min(tiefe, stauer)
+        q = loese_querschnitt(
+            schichten=schichten, gw_m_ugok=gw, stauer_m_ugok=stauer, entnahmetiefe_m=t2,
+            wasserstand_entnahme_m_ugok=min(r.wasserstand_rinne_m_ugok, t2), randabstand_m=rand,
             achsabstand_m=halb if n == 2 else 0.0, kh_zu_kv=aniso,
-        ).q_ls
+        )
+        return x * q.q_ls, q.konvergiert, q.bilanzfehler
 
     return zwei_d if r.absenkung_rinne_m > 0.02 else None
 
@@ -230,16 +254,27 @@ def _brunnen(e, geom, laenge, gw, schichten, stauer, aq_ok, sicher):
     e.wasserstand_entnahme_m, e.wasserstand_mitte_m, e.entnahmetiefe_m = gw + r.absenkung_m, ziel, tiefe
     for w in r.warnungen:
         e.melde(w, "gelb")
+    # Formel rechnet mit kf ở đích hạ + 0,5 m; giếng xuyên vào lớp thấm mạnh hơn hẳn ⇒ Q quá nhỏ.
+    k_max, ok_max = e.kf_ms, math.nan
+    for ok, uk, k in schichten:
+        if uk > ziel + 0.5 + 1e-9 and ok < tiefe + WECHSEL_TIEFE_M - 1e-9 and k > k_max:
+            k_max, ok_max = k, ok
+    if k_max >= WECHSEL_FAKTOR * e.kf_ms:
+        e.melde(
+            f"Brunnen reichen ab {ok_max:.2f} m in eine {k_max / e.kf_ms:.0f}-mal durchlässigere Schicht "
+            f"(kf {k_max:.1e} statt {e.kf_ms:.1e} m/s); die Brunnenformel rechnet mit dem kleineren Wert: Q zu klein.", "rot"
+        )
     r0 = r.ersatzradius_m
     keq = k_aequivalent(schichten, gw, stauer)
     rw = hy.reichweite_weyrauch(stauer - gw, keq, hy.PUMPDAUER_D, hy.ANNAHME_SPEICHERKOEFFIZIENT)
 
-    def zwei_d(aniso: float) -> float:
+    def zwei_d(aniso: float) -> tuple[float, bool, float]:
         # Giếng thay thế bán kính r0, mực nước = đích hạ ⇒ chặn dưới của Q thật.
-        return loese_querschnitt(
-            schichten=schichten, gw_m_ugok=gw, stauer_m_ugok=stauer, entnahmetiefe_m=tiefe,
-            wasserstand_entnahme_m_ugok=ziel, randabstand_m=max(rw - r0, 5.0), breite_m=2.0 * r0,
+        q = loese_querschnitt(
+            schichten=schichten, gw_m_ugok=gw, stauer_m_ugok=stauer, entnahmetiefe_m=min(tiefe, stauer),
+            wasserstand_entnahme_m_ugok=min(ziel, tiefe, stauer), randabstand_m=max(rw - r0, 5.0), breite_m=2.0 * r0,
             kh_zu_kv=aniso, achsensymmetrisch=True, feinheit_m=0.10,
-        ).q_ls
+        )
+        return q.q_ls, q.konvergiert, q.bilanzfehler
 
     return zwei_d if r.absenkung_m > 0.02 else None
