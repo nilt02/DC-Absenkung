@@ -55,11 +55,11 @@ class AbschnittErgebnis:
     hinweise: list[str] = field(default_factory=list)
 
     def melde(self, text: str, stufe: str = "info") -> None:
-        """Ghi một câu cho đội tính; ``stufe`` = info | gelb | rot (đèn chỉ lên, không xuống)."""
+        """Ghi một câu cho đội tính; ``stufe`` = info | gelb | rot (đèn chỉ lên, không xuống; info không đổi đèn)."""
         if text and text not in self.hinweise:
             self.hinweise.append(text)
-        rang = {"grau": 0, "gruen": 1, "info": 1, "gelb": 2, "rot": 3}
-        if rang[stufe] > rang.get(self.ampel, 0):
+        rang = {"grau": 0, "gruen": 1, "gelb": 2, "rot": 3}
+        if stufe in ("gelb", "rot") and rang[stufe] > rang.get(self.ampel, 0):
             self.ampel = stufe
 
 
@@ -111,6 +111,7 @@ def berechne_abschnitt(
         ok, _uk, k = schichten[-1]
         schichten = schichten[:-1] + [(ok, stauer_m_ugok, k)]
 
+    upl_hinweis = None
     if aquifer_ok_m_ugok is None:
         e.melde("Spannungszustand unbekannt: frei gerechnet, Auftrieb nicht geprüft.", "gelb")
     elif gw_m_ugok < aquifer_ok_m_ugok:
@@ -119,7 +120,7 @@ def berechne_abschnitt(
             upl = nachweis_auftrieb_upl(geom.grabentiefe_m, gw_m_ugok, aquifer_ok_m_ugok)
             e.upl_mu = upl.ausnutzungsgrad_mu
             if not upl.nachweis_erfuellt:
-                e.melde(upl.hinweis, "rot")
+                upl_hinweis = upl.hinweis
     else:
         e.situation = "frei"
 
@@ -133,7 +134,19 @@ def berechne_abschnitt(
             wirk = _rinne(e, geom, laenge_m, gw_m_ugok, schichten, stauer_m_ugok, aquifer_ok_m_ugok, sicherheitsabstand_m, stand)
     except ValueError as exc:
         e.melde(str(exc), "rot")
+        if upl_hinweis:
+            e.melde(upl_hinweis, "rot")
         return e
+    if upl_hinweis:
+        # Đích hạ (Sohle + 0,5 m) nằm dưới đáy hào ⇒ khi điểm lấy nước nằm TRONG tầng chứa và giữ được
+        # đích, áp lực dưới lớp phủ đã được giải trừ; chỉ còn điều kiện: hạ nước chạy trước khi đào tới.
+        im_gwl = aquifer_ok_m_ugok is not None and e.entnahmetiefe_m > aquifer_ok_m_ugok
+        zu_flach = any(h.startswith(("Rinne zu flach", "Brunnen zu flach")) for h in e.hinweise)
+        if im_gwl and not zu_flach:
+            e.melde(f"{upl_hinweis} Die Entnahme im Grundwasserleiter senkt die Druckhöhe unter die Sohle: "
+                    "Wasserhaltung vor Erreichen der Aushubtiefe in Betrieb nehmen.", "gelb")
+        else:
+            e.melde(upl_hinweis, "rot")
 
     wechsel = pruefe_schichtwechsel(schichten, e.entnahmetiefe_m)
     if wechsel.auffaellig:
