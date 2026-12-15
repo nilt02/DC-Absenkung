@@ -21,9 +21,11 @@ GAMMA_W = 10.0
 GAMMA_G_DST_UPL = 1.05
 GAMMA_G_STB_UPL = 0.95
 
-# HYD (Hydraulischer Grundbruch) — BS-T (tạm thời khi thi công)
-GAMMA_H_BST_GUENSTIG = 1.35
-GAMMA_H_BST_UNGUENSTIG = 1.80
+# HYD (Hydraulischer Grundbruch) — trị số BS-P của DIN 1054:2010-12 Tab. A 2.1 (BS-T: 1,30/1,60).
+# Dùng BS-P cho hố tạm là phía an toàn. EAU bản mới ghi 1,45/1,90 ⇒ phải đối chiếu bản gốc
+# DIN 1054:2021-04 trước khi dùng cho hồ sơ nộp.
+GAMMA_H_GUENSTIG = 1.35
+GAMMA_H_UNGUENSTIG = 1.80
 GAMMA_G_STB_HYD = 0.95
 
 # DIN 4124
@@ -91,7 +93,7 @@ def pruefe_gespannt(
     if wfa_m_ugok is None or aquifer_ok_m_ugok is None:
         return GespanntPruefung(
             situation="unbekannt",
-            hinweis="Thiếu Wasserflurabstand hoặc độ sâu nóc tầng chứa để kiểm tra gespannt.",
+            hinweis="Spannungszustand unbekannt (Wasserstand oder Oberkante des Grundwasserleiters fehlt): frei gerechnet, Auftrieb nicht geprüft.",
         )
     if deckschicht_vorhanden and wfa_m_ugok < aquifer_ok_m_ugok:
         druck = float(aquifer_ok_m_ugok - wfa_m_ugok)
@@ -99,15 +101,14 @@ def pruefe_gespannt(
             situation="gespannt",
             druckhoehe_ueber_aquifer_ok_m=druck,
             hinweis=(
-                f"⚠ PHÁT HIỆN NƯỚC CÓ ÁP (gespannt): mực nước ({wfa_m_ugok:.2f} m u.GOK) "
-                f"cao hơn nóc tầng chứa ({aquifer_ok_m_ugok:.2f} m u.GOK) một cột áp {druck:.2f} m "
-                "-> BẮT BUỘC kiểm tra đẩy nổi UPL (DIN 1054) và giảm áp đáy hào!"
+                f"Gespannt: Druckhöhe {druck:.2f} m über der Oberkante des Grundwasserleiters "
+                f"({aquifer_ok_m_ugok:.2f} m u. GOK)."
             ),
         )
     return GespanntPruefung(
         situation="frei",
         druckhoehe_ueber_aquifer_ok_m=0.0,
-        hinweis="Freier Grundwasserspiegel (mực nước nằm trong tầng chứa không áp).",
+        hinweis="Freier Grundwasserspiegel.",
     )
 
 
@@ -136,7 +137,7 @@ def nachweis_auftrieb_upl(
             restmaechtigkeit_deckschicht_m=t_s,
             druckhoehe_hw_m=h_w,
             erforderliche_entspannung_m=0.0,
-            hinweis="Mực nước thấp hơn nóc tầng chứa -> không có áp lực đẩy nổi dưới lớp phủ.",
+            hinweis="Kein Auftrieb: Druckhöhe liegt unter der Oberkante des Grundwasserleiters.",
         )
 
     if t_s <= 0:
@@ -152,8 +153,7 @@ def nachweis_auftrieb_upl(
             druckhoehe_hw_m=h_w,
             erforderliche_entspannung_m=h_w + DIN4124_GW_SICHERHEITSABSTAND_M,
             hinweis=(
-                "🔴 Đáy hào đã xuyên qua lớp phủ vào tầng chứa có áp -> "
-                "cần hạ áp (Entspannungsbrunnen) xuống tối thiểu 0,50 m dưới đáy hào!"
+                "Sohle liegt im gespannten Grundwasserleiter: Druckhöhe mindestens 0,50 m unter die Sohle absenken."
             ),
         )
 
@@ -168,11 +168,11 @@ def nachweis_auftrieb_upl(
     erf_entsp = max(0.0, h_w - h_w_zul)
 
     hinweis = (
-        f"UPL đạt (μ = {mu:.2f} ≤ 1,00)."
+        f"Auftrieb nachgewiesen (μ = {mu:.2f})."
         if ok
         else (
-            f"🔴 KHÔNG ĐẠT UPL (μ = {mu:.2f} > 1,00)! Lớp phủ còn lại {t_s:.2f} m chịu cột áp "
-            f"{h_w:.2f} m -> cần giếng giảm áp (Entspannungsbrunnen) hạ áp tối thiểu {erf_entsp:.2f} m."
+            f"Auftrieb NICHT nachgewiesen (μ = {mu:.2f}): Deckschicht unter der Sohle {t_s:.2f} m, "
+            f"Druckhöhe {h_w:.2f} m. Entspannung um mindestens {erf_entsp:.2f} m nötig."
         )
     )
     return AuftriebNachweis(
@@ -197,7 +197,7 @@ def nachweis_hydraulischer_grundbruch_hyd(
     gamma_w_kn_m3: float = GAMMA_W,
     unguenstiger_baugrund: bool = False,
 ) -> HydNachweis:
-    gamma_h = GAMMA_H_BST_UNGUENSTIG if unguenstiger_baugrund else GAMMA_H_BST_GUENSTIG
+    gamma_h = GAMMA_H_UNGUENSTIG if unguenstiger_baugrund else GAMMA_H_GUENSTIG
     i_val = max(0.0, float(i_vorhanden))
     i_krit = gamma_strich_kn_m3 / gamma_w_kn_m3
     s_dst_d = gamma_h * gamma_w_kn_m3 * i_val
@@ -205,9 +205,9 @@ def nachweis_hydraulischer_grundbruch_hyd(
     mu = s_dst_d / g_stb_d if g_stb_d > 0 else float("inf")
     ok = mu <= 1.0
     hinweis = (
-        f"HYD đạt (i={i_val:.3f}, i_krit={i_krit:.2f}, μ={mu:.2f} ≤ 1,00)."
+        f"Hydraulischer Grundbruch nachgewiesen (i = {i_val:.3f}, μ = {mu:.2f})."
         if ok
-        else f"🔴 KHÔNG ĐẠT HYD (i={i_val:.3f}, μ={mu:.2f} > 1,00, γ_H={gamma_h:.2f}) -> nguy cơ xói ngầm/sôi cát đáy hào!"
+        else f"Hydraulischer Grundbruch NICHT nachgewiesen (i = {i_val:.3f}, μ = {mu:.2f}, γ_H = {gamma_h:.2f})."
     )
     return HydNachweis(
         nachweis_erfuellt=ok,
@@ -229,9 +229,9 @@ def pruefe_sichardt_eintrittsgradient(k_ms: float, i_vorhanden: float) -> Sichar
     v_vorh = k_ms * max(0.0, i_vorhanden)
     ok = i_vorhanden <= i_max
     hinweis = (
-        f"Đạt Sichardt (i={i_vorhanden:.3f} ≤ i_max={i_max:.2f})."
+        f"Sichardt eingehalten (i = {i_vorhanden:.3f} ≤ {i_max:.2f})."
         if ok
-        else f"⚠ Vượt gradient Sichardt (i={i_vorhanden:.3f} > i_max={i_max:.2f}) -> cần bổ sung tầng lọc / giảm bước giếng."
+        else f"Sichardt überschritten (i = {i_vorhanden:.3f} > {i_max:.2f}): Filter verstärken oder Abstand verringern."
     )
     return SichardtPruefung(
         erfuellt=ok,
@@ -261,14 +261,13 @@ def pruefe_din4124_graben(
 
     if grabentiefe_m > DIN4124_UNVERBAUT_MAX_TIEFE_M and boeschung_grad > max_winkel + 1e-6:
         warnungen.append(
-            f"DIN 4124: hào sâu {grabentiefe_m:.2f} m > 1,25 m có mái dốc {boeschung_grad:.1f}° "
-            f"vượt giới hạn {max_winkel:.0f}° ({bodenart}) -> bắt buộc chống vách (Verbau) hoặc hạ mái."
+            f"DIN 4124: Aushub {grabentiefe_m:.2f} m mit {boeschung_grad:.0f}° Böschung, zulässig {max_winkel:.0f}° "
+            f"({bodenart}): Verbau oder flachere Böschung."
         )
 
     if lastfreier_streifen_m is not None and lastfreier_streifen_m < DIN4124_LASTFREIER_STREIFEN_MIN_M:
         warnungen.append(
-            f"DIN 4124: dải không tải (Lastfreier Streifen) = {lastfreier_streifen_m:.2f} m "
-            f"< 0,60 m tối thiểu."
+            f"DIN 4124: lastfreier Streifen {lastfreier_streifen_m:.2f} m, mindestens 0,60 m."
         )
 
     absenkziel = grabentiefe_m + DIN4124_GW_SICHERHEITSABSTAND_M

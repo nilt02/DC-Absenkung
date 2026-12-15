@@ -55,7 +55,7 @@ class TestStratigraphyAndReporting(unittest.TestCase):
         ])
         kf_val, src, _, warns = select_kf_for_stations(["S1"], kf_df, strict_korn=True)
         self.assertEqual(src, "annahme_2e-4")
-        self.assertTrue(any("ngoài dải" in w for w in warns))
+        self.assertTrue(any("Gültigkeitsbereich" in w for w in warns))
 
         kf_f, src_f, _, _ = select_kf_for_stations(["S1"], kf_df, feld_kf_ms=1.2e-4, strict_korn=True)
         self.assertEqual(src_f, "feldversuch")
@@ -81,7 +81,7 @@ class TestStratigraphyAndReporting(unittest.TestCase):
         trassen, schichten, kf_korn = build_demo_dataset()
         res_df = run_batch_calculation(
             trassen, schichten, kf_korn, self.katalog, self.overrides, self.mapping,
-            run_fdm=True, fdm_limit=5,
+            querschnitt=True,
         )
         self.assertEqual(len(res_df), 6)
         r304 = res_df[res_df["fid"] == "304"].iloc[0]
@@ -108,10 +108,13 @@ class TestStratigraphyAndReporting(unittest.TestCase):
             wb = openpyxl.load_workbook(p_xlsx)
             self.assertEqual(
                 wb.sheetnames,
-                ["Uebersicht", "Berechnung_Ergebnisse", "DC_Vergleich", "QA_Matrix_Profil", "QA_Prioritaet_Stufe3"],
+                ["Übersicht", "Ergebnis", "Hinweise", "Datenstufen", "Vergleich DC"],
             )
             doc = Document(p_docx)
             self.assertGreaterEqual(len(doc.tables), 3)
+            text = " ".join(p.text for p in doc.paragraphs)
+            self.assertIn("Verfahren", text)
+            self.assertNotRegex(text + p_md.read_text(encoding="utf-8"), "[ăơưđạảấầẩậắằặẹẻếềệịọỏốồổộớờởợụủứừửựỳỵỷ]")
 
 
 if __name__ == "__main__":

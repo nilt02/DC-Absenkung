@@ -1,21 +1,31 @@
-"""Lõi tính toán thuỷ lực hạ mực nước ngầm (Bauwasserhaltung) theo tiêu chuẩn Đức.
+"""Lõi thuỷ lực hạ mực nước ngầm cho rãnh thấm và nhiều giếng.
 
-Cài đặt minh bạch các phương pháp ghi trong hồ sơ DC-Absenkung
-(``docs/DC_Absenkung_Methodik.md`` §2–§3):
+Tái lập phép tính của phần mềm DC-Absenkung, giải mã ngày 14.12.2026 từ 958 model ``.dba``
+(Feintrassierung Stufe 2), 15 đoạn Ausführungsplanung và 4 hố Konverter; số kiểm chứng nằm ở
+``docs/Verifikation_und_Quellen.md``, test hồi quy ở ``tests/test_referenzfaelle.py``.
 
-1. **Bán kính ảnh hưởng ``R``:**
-   * ``R = 1500 · s · √k`` cho rãnh thấm / hào dài (``REICHWEITE_C_SICKERSCHLITZ = 1500``).
-   * ``R = 3000 · s · √k`` cho giếng khoan / hố đối xứng trục (``REICHWEITE_C_BRUNNEN = 3000``).
-2. **Hai rãnh thấm ngang song song (Horizontaldrainage / Sickerschlitz):**
-   * **Herth/Arndts (1994) & Chapman (1956)** có xét xâm nhập không hoàn toàn
-     (*unvollkommener Sickerschlitz*) qua chiều dài phụ trội Dachler ``ΔL`` và tính mực
-     nước tại các **Maßgebende Punkte** (mép hào & tim giữa hai rãnh).
-3. **Hệ thống giếng khoan / giếng kim (Brunnen / Großbrunnen):**
-   * **Herth/Arndts (1994)** cho cả hai chế độ **frei** (không áp) và **gespannt** (có áp),
-     kiểm tra công suất hút tối đa 1 giếng theo **Sichardt** và tính cộng dồn (Superposition).
-4. **Kiểm chứng chéo bằng Sai phân hữu hạn 2D (FDM Laplace):**
-   * Giải trực tiếp phương trình thấm dừng 2D nhiều lớp trên mặt cắt ngang hào bằng
-     ``scipy.sparse``, xuất lưu lượng ``Q_2D`` và gradient thấm thoát lớn nhất ``i_max``.
+**Rãnh thấm** (UFC 3-220-05 Fig. 4-3 c, Eq. 3; "Verfahren nach Chapman")::
+
+    Q = [0,73 + 0,27·s/H] · k · x · (H² − (H−s)²) / L        L = max(R, 3H),  R = 1500·s·√k
+
+``k`` = lớp CHỨA rãnh, ``H`` = Stauer − GW, ``s`` = độ hạ TRONG rãnh. ``R`` là trị số DC in ra,
+``L`` mới là chiều dài đi vào Q.
+
+**Nhiều giếng** (Forchheimer + Weyrauch)::
+
+    Q = π·k·(H² − (H−s)²) / (ln R − 1/n · Σ ln x_i)          R = 1,5·√(H·k·t/p)
+
+Ở đây ``H`` = ĐÁY GIẾNG − GW (không phải Stauer), ``x_i`` tính tới điểm bất lợi nhất trên đáy hố.
+Sổ FT2 ghi lưu lượng giai đoạn hạ = 1,375 × giai đoạn giữ.
+
+**Có áp**: khi nóc tầng chứa thấp hơn mực áp, ``H² − h²`` được thay bằng hiệu thế Girinskij
+(UFC Fig. 4-3 d, dòng hỗn hợp có áp/không áp). DC-Absenkung trong hồ sơ RML luôn chạy chế độ "frei".
+
+Những gì công thức KHÔNG thấy: lớp thấm mạnh dưới đáy rãnh (``querschnitt.pruefe_schichtwechsel``),
+tầng chứa còn tiếp tục dưới đáy giếng, nước vào từ hai đầu hào (``stirnzufluss_ls``) và thời gian
+(``instationaer``).
+
+Câu cảnh báo viết bằng tiếng Đức vì chúng đi thẳng vào file giao cho đội tính.
 """
 
 from __future__ import annotations
@@ -25,75 +35,68 @@ from dataclasses import dataclass, field
 from typing import Sequence
 
 import numpy as np
-from scipy.sparse import lil_matrix
-from scipy.sparse.linalg import spsolve
+from scipy.special import erfcinv
 
 from .constants import (
+    ANNAHME_SPEICHERKOEFFIZIENT,
     ANNAHME_TIEFE_STAUER_M,
     REICHWEITE_C_BRUNNEN,
     REICHWEITE_C_SICKERSCHLITZ,
 )
 from .geotechnik import DIN4124_GW_SICHERHEITSABSTAND_M
 
+#: C1·C2 của UFC Fig. 4-5 (mực nước dâng giữa hai rãnh). DC-Absenkung tương ứng 0,745;
+#: đọc từ biểu đồ ra ~1,3. Lời giải số nằm giữa ⇒ 1,3 dùng làm phía an toàn.
+C1C2_DC = 0.745
+C1C2_SICHER = 1.3
 
-@dataclass
-class MassgebenderPunkt:
-    name: str
-    abstand_vom_schlitz_m: float
-    wasserstand_m_ugok: float
-    absenkung_m: float
-    abstand_unter_sohle_m: float
-    nachweis_erfuellt: bool
+#: Lưu lượng giai đoạn hạ / giai đoạn giữ trong DC-Absenkung. Đo: 12,06/8,77, 9,77/7,11,
+#: 7,96/5,79 (Konverter) và trung vị 1,379 trên 229 ca giếng FT2.
+FAKTOR_ABSENKPHASE = 1.375
+
+#: Thời gian bơm mặc định trong công thức R của Weyrauch [d].
+PUMPDAUER_D = 30.0
 
 
 @dataclass
 class SickerschlitzErgebnis:
-    methode: str
-    q_gesamt_m3s: float
-    q_gesamt_ls: float
-    q_1m_ls: float
-    reichweite_m: float
-    absenkung_am_schlitz_m: float
-    absenkung_mitte_m: float
+    """Kết quả một đoạn hào có rãnh thấm. Độ sâu tính m u. GOK."""
+
+    q_ls: float
+    q_je_m_ls: float
+    absenkung_rinne_m: float
+    wasserstand_rinne_m_ugok: float
     wasserstand_mitte_m_ugok: float
     wasserstand_rand_m_ugok: float
+    reichweite_m: float
+    wirklaenge_m: float
     h_aquifer_m: float
-    zusatzlaenge_dl_m: float
     chapman_faktor: float
-    t_d_eff_m: float
-    massgebende_punkte: list[MassgebenderPunkt] = field(default_factory=list)
-    absenkziel_erfuellt: bool = True
+    absenkziel_m_ugok: float
+    absenkziel_erreicht: bool
+    q_sicher_ls: float
+    wasserstand_rinne_sicher_m_ugok: float
     warnungen: list[str] = field(default_factory=list)
 
 
 @dataclass
-class BrunnenErgebnis:
-    situation: str
-    q_gesamt_m3s: float
-    q_gesamt_ls: float
-    q_1m_ls: float
-    reichweite_m: float
-    ersatzradius_r0_m: float
-    absenkung_s_m: float
+class MehrbrunnenErgebnis:
+    """Kết quả hệ nhiều giếng. ``q_halten`` = giữ mực nước, ``q_absenken`` = giai đoạn hạ.
+
+    ``ersatzradius_m`` = khoảng cách trung bình (hình học) từ giếng tới điểm bất lợi nhất.
+    """
+
+    q_halten_ls: float
+    q_absenken_ls: float
+    absenkung_m: float
     h_aquifer_m: float
-    anzahl_brunnen_min: int
+    reichweite_m: float
+    n_brunnen: int
     q_je_brunnen_ls: float
-    q_max_je_brunnen_sichardt_ls: float
-    brunnenabstand_m: float
+    filterhoehe_erf_m: float
+    reserve_m: float
+    ersatzradius_m: float
     warnungen: list[str] = field(default_factory=list)
-
-
-@dataclass
-class Fdm2DErgebnis:
-    q_gesamt_ls: float
-    q_1m_ls: float
-    wasserstand_mitte_m_ugok: float
-    wasserstand_rand_m_ugok: float
-    max_exit_gradient_sohle: float
-    x_m: np.ndarray
-    z_oberflaeche_m_ugok: np.ndarray
-    nx: int
-    nz: int
 
 
 def klassifiziere_abschnitt(
@@ -102,408 +105,354 @@ def klassifiziere_abschnitt(
     *,
     sicherheitsabstand_m: float = DIN4124_GW_SICHERHEITSABSTAND_M,
 ) -> tuple[str, str]:
+    """``kein_profil`` / ``unbekannt`` / ``trocken`` / ``berechnen`` kèm lý do."""
     if grabentiefe_m is None or math.isnan(grabentiefe_m):
-        return "kein_profil", "Thiếu chiều sâu hào (grabentiefe_m)."
+        return "kein_profil", "Aushubtiefe fehlt."
     if rechenwert_m is None or math.isnan(rechenwert_m):
-        return "unbekannt", "Thiếu Wasserflurabstand (rechenwert_m)."
-    schwelle = grabentiefe_m + sicherheitsabstand_m
-    if rechenwert_m >= schwelle:
-        return (
-            "trocken",
-            f"WFA {rechenwert_m:.2f} m ≥ đáy hào {grabentiefe_m:.2f} m + {sicherheitsabstand_m:.2f} m.",
-        )
-    return (
-        "berechnen",
-        f"WFA {rechenwert_m:.2f} m < ngưỡng {schwelle:.2f} m -> cần hạ nước tối thiểu "
-        f"{schwelle - rechenwert_m:.2f} m.",
-    )
+        return "unbekannt", "Wasserstand fehlt."
+    ziel = grabentiefe_m + sicherheitsabstand_m
+    if rechenwert_m >= ziel:
+        return "trocken", f"GW {rechenwert_m:.2f} m u. GOK liegt nicht höher als das Absenkziel {ziel:.2f} m."
+    return "berechnen", f"GW {rechenwert_m:.2f} m u. GOK, Absenkung mindestens {ziel - rechenwert_m:.2f} m."
 
 
-def berechne_reichweite(
-    absenkung_s_m: float,
-    kf_ms: float,
-    *,
-    modus: str = "sickerschlitz",
-    r_min_m: float = 5.0,
-) -> float:
+def berechne_reichweite(absenkung_s_m: float, kf_ms: float, *, modus: str = "sickerschlitz") -> float:
+    """``R = C·s·√k`` với C = 1500 (rãnh) hoặc 3000 (giếng, Sichardt)."""
     if absenkung_s_m <= 0 or kf_ms <= 0:
         return 0.0
-    c = REICHWEITE_C_BRUNNEN if modus.lower() == "brunnen" else REICHWEITE_C_SICKERSCHLITZ
-    return max(r_min_m, float(c) * absenkung_s_m * math.sqrt(kf_ms))
+    c = REICHWEITE_C_BRUNNEN if modus == "brunnen" else REICHWEITE_C_SICKERSCHLITZ
+    return float(c) * absenkung_s_m * math.sqrt(kf_ms)
 
 
-def berechne_horizontaldrainage_chapman(
+def reichweite_weyrauch(h_m: float, kf_ms: float, dauer_d: float, speicherkoeffizient: float) -> float:
+    """``R = 1,5·√(H·k·t/p)`` — bán kính theo thời gian bơm."""
+    return 1.5 * math.sqrt(h_m * kf_ms * dauer_d * 86400.0 / speicherkoeffizient)
+
+
+def wirklaenge(s_m: float, kf_ms: float, h_m: float) -> float:
+    """Chiều dài L đi vào Q: ``max(1500·s·√k, 3H)`` (công thức UFC chỉ đúng khi L ≥ 3H)."""
+    return max(berechne_reichweite(s_m, kf_ms), 3.0 * h_m)
+
+
+def kf_der_rinnenschicht(
+    schichten: Sequence[tuple[float, float, float]], rinnentiefe_m: float
+) -> float:
+    """k của lớp chứa đáy rãnh; ``schichten`` = (nóc, đáy, k) m u. GOK. Rãnh đúng ranh giới ⇒ lớp trên (như DC)."""
+    if not schichten:
+        raise ValueError("schichten ist leer")
+    for _ok, uk, k in sorted(schichten):
+        if rinnentiefe_m <= uk + 1e-9:
+            return float(k)
+    return float(sorted(schichten)[-1][2])
+
+
+def _potentialdifferenz(h: float, s: float, d: float) -> float:
+    """``F(h) − F(h−s)`` với F = h² khi không áp (h ≤ D), 2Dh − D² khi có áp. D = bề dày tầng chứa."""
+
+    def f(y: float) -> float:
+        return y * y if y <= d else 2.0 * d * y - d * d
+
+    return f(h) - f(h - s)
+
+
+def _q_rinne_ls(s: float, h: float, kf: float, x: float, d: float) -> float:
+    if s <= 0:
+        return 0.0
+    return (0.73 + 0.27 * s / h) * kf * x * _potentialdifferenz(h, s, d) / wirklaenge(s, kf, h) * 1000.0
+
+
+def stirnzufluss_ls(s_m: float, h_m: float, kf_ms: float, halbabstand_m: float, d_m: float | None = None) -> float:
+    """Nước vào thêm từ HAI đầu hào (hai nửa hình tròn), công thức rãnh phẳng bỏ qua phần này.
+
+    Ước lượng phía trên cho một đoạn bơm riêng lẻ; đoạn kề cũng đang bơm thì không có phần này.
+    """
+    if s_m <= 0:
+        return 0.0
+    l = wirklaenge(s_m, kf_ms, h_m)
+    r0 = max(halbabstand_m, 0.5)
+    return (
+        (0.73 + 0.27 * s_m / h_m) * math.pi * kf_ms * _potentialdifferenz(h_m, s_m, d_m or h_m)
+        / math.log((l + r0) / r0) * 1000.0
+    )
+
+
+def instationaer(
+    s_m: float, transmissivitaet_m2s: float, speicherkoeffizient: float, dauer_d: float, *, grenze_m: float = 0.10
+) -> tuple[float, float, float]:
+    """Dòng không dừng 1D tới hào dài, mực nước hạ tức thời (Edelman/Ferris).
+
+    Returns:
+        (q hai phía [l/s·m], thể tích hai phía [m³/m], khoảng cách mà độ hạ còn ``grenze_m`` [m]).
+        Rãnh coi như hoàn chỉnh và không có bổ cập ⇒ q đầu kỳ và khoảng cách là chặn trên.
+    """
+    if s_m <= 0:
+        return 0.0, 0.0, 0.0
+    t = dauer_d * 86400.0
+    ts = transmissivitaet_m2s * speicherkoeffizient
+    q = 2.0 * s_m * math.sqrt(ts / (math.pi * t)) * 1000.0
+    v = 4.0 * s_m * math.sqrt(ts * t / math.pi)
+    r = 2.0 * math.sqrt(transmissivitaet_m2s * t / speicherkoeffizient) * float(erfcinv(grenze_m / s_m)) if s_m > grenze_m else 0.0
+    return q, v, r
+
+
+def _anstieg_mitte(s: float, h: float, kf: float, c1c2: float) -> float:
+    """Mực nước giữa hai rãnh cao hơn trong rãnh bao nhiêu [m] (UFC Fig. 4-5)."""
+    return c1c2 * (h - s) * s / wirklaenge(s, kf, h) if s > 0 else 0.0
+
+
+def _absenkung_rinne(
+    s_ziel: float, h: float, kf: float, *, n_rinnen: int, abstand_kontrollpunkt_m: float, c1c2: float
+) -> float:
+    """Độ hạ trong rãnh để điểm khống chế đạt ``s_ziel``."""
+    if n_rinnen == 1:
+        # s·(1 − d/R) = s_ziel với R = 1500·s·√k ⇒ nghiệm kín.
+        return s_ziel + abstand_kontrollpunkt_m / (REICHWEITE_C_SICKERSCHLITZ * math.sqrt(kf))
+    s = s_ziel
+    for _ in range(200):
+        neu = s_ziel + _anstieg_mitte(min(s, h), h, kf, c1c2)
+        if abs(neu - s) < 1e-7:
+            break
+        s = neu
+    return s
+
+
+def berechne_sickerschlitz(
     *,
     laenge_m: float,
-    abstand_schlitze_m: float,
-    grabentiefe_m: float,
-    wfa_m_ugok: float,
+    aushubtiefe_m: float,
+    gw_m_ugok: float,
     kf_ms: float,
-    tiefe_stauer_m_ugok: float = ANNAHME_TIEFE_STAUER_M,
-    drainage_tiefe_m: float | None = None,
-    drainage_breite_m: float = 0.10,
-    drainage_abstand_zum_rand_m: float = 0.70,
-    zweiseitig: bool = True,
+    stauer_m_ugok: float = ANNAHME_TIEFE_STAUER_M,
+    n_rinnen: int = 2,
+    rinnenabstand_m: float | None = None,
+    randabstand_m: float = 0.0,
+    rinnentiefe_m: float | None = None,
     sicherheitsabstand_m: float = DIN4124_GW_SICHERHEITSABSTAND_M,
-    h_eff_override_m: float | None = None,
+    aquifer_ok_m_ugok: float | None = None,
+    dc_einschritt: bool = False,
 ) -> SickerschlitzErgebnis:
-    warnungen: list[str] = []
-    if laenge_m <= 0:
-        raise ValueError("laenge_m phải > 0")
-    if kf_ms <= 0:
-        raise ValueError("kf_ms phải > 0")
-    if abstand_schlitze_m <= 0:
-        raise ValueError("abstand_schlitze_m phải > 0")
+    """Lưu lượng và mực nước cho một đoạn hào có 1 hoặc 2 rãnh thấm ngang.
 
-    if drainage_tiefe_m is None:
-        drainage_tiefe_m = grabentiefe_m + max(0.80, sicherheitsabstand_m + 0.30)
+    Args:
+        laenge_m: chiều dài rãnh (DC: chiều dài đoạn + 2 × chiều sâu hào khi hào có mái đầu).
+        n_rinnen: 2 = hai rãnh hai bên cụm hào, khống chế ở tim; 1 = rãnh ở tim hào, khống chế ở góc đáy.
+        rinnenabstand_m: khoảng cách hai rãnh, chỉ để báo mực nước tại mép đáy hào.
+        randabstand_m: ``n_rinnen=2``: từ rãnh tới góc đáy hào gần nhất; ``n_rinnen=1``: nửa bề rộng đáy.
+        rinnentiefe_m: đáy rãnh dự kiến. Không cho ⇒ không kiểm rãnh có đủ sâu không.
+        aquifer_ok_m_ugok: nóc tầng chứa; thấp hơn ``gw_m_ugok`` ⇒ tính có áp.
+        dc_einschritt: cách DC làm khi model có NHIỀU hào: mức dâng ở tim chỉ tính một lần từ mực nước
+            = đáy rãnh, không lặp. Chỉ dùng để đối chiếu với hồ sơ cũ; Q cao hơn khi rãnh sâu.
+    """
+    if laenge_m <= 0 or kf_ms <= 0:
+        raise ValueError("laenge_m und kf_ms müssen > 0 sein")
+    if n_rinnen not in (1, 2):
+        raise ValueError("n_rinnen muss 1 oder 2 sein")
+    h = stauer_m_ugok - gw_m_ugok
+    if h <= 0:
+        raise ValueError(f"Stauer ({stauer_m_ugok:.2f} m) liegt nicht tiefer als der Wasserstand ({gw_m_ugok:.2f} m)")
 
-    if tiefe_stauer_m_ugok <= wfa_m_ugok:
-        raise ValueError(
-            f"tiefe_stauer_m_ugok ({tiefe_stauer_m_ugok:.2f} m) phải lớn hơn wfa_m_ugok ({wfa_m_ugok:.2f} m)."
-        )
+    d = h
+    if aquifer_ok_m_ugok is not None and aquifer_ok_m_ugok > gw_m_ugok:
+        d = stauer_m_ugok - aquifer_ok_m_ugok
+        if d <= 0:
+            raise ValueError("Grundwasserleiter hat keine Mächtigkeit (Oberkante nicht über dem Stauer)")
 
-    H_nat = tiefe_stauer_m_ugok - wfa_m_ugok
-    H = float(h_eff_override_m) if (h_eff_override_m is not None and h_eff_override_m > 0) else H_nat
-
-    s_schlitz = max(0.0, drainage_tiefe_m - wfa_m_ugok)
-    if s_schlitz <= 0.0:
+    ziel = aushubtiefe_m + sicherheitsabstand_m
+    s_ziel = ziel - gw_m_ugok
+    warn: list[str] = []
+    if s_ziel <= 0:
         return SickerschlitzErgebnis(
-            methode="Chapman / Herth-Arndts (trocken)",
-            q_gesamt_m3s=0.0,
-            q_gesamt_ls=0.0,
-            q_1m_ls=0.0,
-            reichweite_m=0.0,
-            absenkung_am_schlitz_m=0.0,
-            absenkung_mitte_m=0.0,
-            wasserstand_mitte_m_ugok=wfa_m_ugok,
-            wasserstand_rand_m_ugok=wfa_m_ugok,
-            h_aquifer_m=H,
-            zusatzlaenge_dl_m=0.0,
-            chapman_faktor=1.0,
-            t_d_eff_m=H,
-            absenkziel_erfuellt=(wfa_m_ugok >= grabentiefe_m + sicherheitsabstand_m),
-            warnungen=["Mực nước ngầm tự nhiên đã thấp hơn đáy rãnh thấm (Q = 0)."],
+            0.0, 0.0, 0.0, gw_m_ugok, gw_m_ugok, gw_m_ugok, 0.0, 0.0, h, 0.73, ziel, True, 0.0, gw_m_ugok
         )
 
-    if s_schlitz >= H:
-        s_schlitz = H
-        warnungen.append("Đáy rãnh thấm chạm hoặc vượt Tiefe Stauer -> tính như rãnh hoàn toàn (vollkommen).")
+    def loese(c1c2: float) -> float:
+        return _absenkung_rinne(
+            s_ziel, h, kf_ms, n_rinnen=n_rinnen, abstand_kontrollpunkt_m=randabstand_m, c1c2=c1c2
+        )
 
-    h0 = max(0.0, H - s_schlitz)
-    vollkommen = h0 <= 0.05
-
-    s_eff = s_schlitz
-    a = 0.5 * abstand_schlitze_m
-    if vollkommen or h_eff_override_m is not None:
-        dl = 0.0
+    if dc_einschritt and n_rinnen == 2:
+        if rinnentiefe_m is None:
+            raise ValueError("dc_einschritt braucht rinnentiefe_m")
+        s = s_ziel + _anstieg_mitte(max(rinnentiefe_m - gw_m_ugok, 0.0), h, kf_ms, C1C2_DC)
     else:
-        b_eff = max(drainage_breite_m, 0.05)
-        dl = (H / math.pi) * math.log(max(2.0 * H / (math.pi * b_eff), 1.05))
+        s = loese(C1C2_DC)
+    s_sicher = max(s, loese(C1C2_SICHER))
 
-    R = berechne_reichweite(s_eff, kf_ms, modus="sickerschlitz")
-    dh_mitte = 0.0
-    for _ in range(4):
-        ratio_dl = dl / (R + dl) if (R + dl) > 0 else 0.0
-        geo_factor = math.tanh(a / max(0.5 * H, 1.0)) if zweiseitig else 1.0
-        dh_mitte = min(0.45 * s_schlitz, 0.50 * s_schlitz * ratio_dl * max(geo_factor, 0.75))
-        s_mitte = max(0.0, s_schlitz - dh_mitte)
-        s_eff = 0.5 * (s_schlitz + s_mitte)
-        R = berechne_reichweite(s_eff, kf_ms, modus="sickerschlitz")
+    grenze = h
+    if s > h:
+        warn.append("Absenkziel liegt am oder unter dem Stauer: Restwasser auf dem Stauer, offene Wasserhaltung vorsehen.")
+    if rinnentiefe_m is not None:
+        if gw_m_ugok + s > rinnentiefe_m + 1e-6:
+            warn.append(
+                f"Rinne zu flach: erforderlicher Wasserstand in der Rinne {gw_m_ugok + s:.2f} m, "
+                f"Rinnensohle {rinnentiefe_m:.2f} m u. GOK."
+            )
+        elif gw_m_ugok + s_sicher > rinnentiefe_m + 1e-6:
+            warn.append(
+                f"Rinnentiefe {rinnentiefe_m:.2f} m reicht nur bei günstigem Ansatz; "
+                f"auf der sicheren Seite {gw_m_ugok + s_sicher:.2f} m u. GOK."
+            )
+        if not dc_einschritt:
+            grenze = min(h, max(rinnentiefe_m - gw_m_ugok, 0.0))
+    s = min(s, grenze)
+    s_sicher = min(s_sicher, grenze)
+    if s_ziel < 0.2:
+        warn.append("Wasserstand weniger als 0,20 m über dem Absenkziel: Ergebnis reagiert stark auf den Wasserstand.")
 
-    f_chap = 0.73 + 0.27 * (s_schlitz / H)
-    side_factor = 1.0 if zweiseitig else 0.5
-    q_m3s = side_factor * f_chap * kf_ms * laenge_m * (H**2 - h0**2) / max(R + dl, 1e-6)
-    q_ls = q_m3s * 1000.0
-    q_1m_ls = q_ls / laenge_m
+    reichweite = berechne_reichweite(s, kf_ms)
+    if n_rinnen == 2:
+        anstieg = _anstieg_mitte(s, h, kf_ms, C1C2_DC)
+        z_mitte = gw_m_ugok + s - anstieg
+        if dc_einschritt:
+            # DC in mực nước tim như khi rãnh hút cạn tới đáy (h0 = 0), dù Q tính với s ở trên.
+            s_t = max(rinnentiefe_m - gw_m_ugok, 0.0)
+            z_mitte = rinnentiefe_m - _anstieg_mitte(s_t, h, kf_ms, C1C2_DC)
+        a = 0.5 * rinnenabstand_m if rinnenabstand_m else None
+        u = min(1.0, randabstand_m / a) if a else 1.0
+        z_rand = gw_m_ugok + s - anstieg * (1.0 - (1.0 - u) ** 2)
+    else:
+        z_mitte = gw_m_ugok + s
+        z_rand = gw_m_ugok + s * (1.0 - min(1.0, randabstand_m / reichweite)) if reichweite > 0 else gw_m_ugok
 
-    d_rand = min(drainage_abstand_zum_rand_m, a)
-    frac_rand = (
-        math.log(1.0 + d_rand / max(drainage_breite_m, 0.05))
-        / math.log(1.0 + a / max(drainage_breite_m, 0.05))
-        if a > 0
-        else 0.0
-    )
-    dh_rand = dh_mitte * frac_rand
-    z_rand_ugok = drainage_tiefe_m - dh_rand
-    z_mitte_ugok = drainage_tiefe_m - dh_mitte
-
-    punkte = [
-        MassgebenderPunkt(
-            name="Rand Baugrube (mép hào gần rãnh thấm)",
-            abstand_vom_schlitz_m=d_rand,
-            wasserstand_m_ugok=z_rand_ugok,
-            absenkung_m=z_rand_ugok - wfa_m_ugok,
-            abstand_unter_sohle_m=z_rand_ugok - grabentiefe_m,
-            nachweis_erfuellt=(z_rand_ugok >= grabentiefe_m + sicherheitsabstand_m - 1e-6),
-        ),
-        MassgebenderPunkt(
-            name="Mitte Baugrube (tim giữa hai rãnh thấm)",
-            abstand_vom_schlitz_m=a,
-            wasserstand_m_ugok=z_mitte_ugok,
-            absenkung_m=z_mitte_ugok - wfa_m_ugok,
-            abstand_unter_sohle_m=z_mitte_ugok - grabentiefe_m,
-            nachweis_erfuellt=(z_mitte_ugok >= grabentiefe_m + sicherheitsabstand_m - 1e-6),
-        ),
-    ]
-
-    ziel_ok = all(pt.nachweis_erfuellt for pt in punkte)
-    if not ziel_ok:
-        warnungen.append(
-            f"⚠ Mực nước tại tim hào ({z_mitte_ugok:.2f} m u.GOK) chưa đạt ngưỡng an toàn "
-            f"{grabentiefe_m + sicherheitsabstand_m:.2f} m u.GOK -> cần hạ sâu rãnh thấm hoặc thêm hàng giữa."
-        )
-
-    t_d_eff = H * (R / (R + dl)) if (R + dl) > 0 else H
-
+    q = _q_rinne_ls(s, h, kf_ms, laenge_m, d)
     return SickerschlitzErgebnis(
-        methode="Herth/Arndts (1994) + Chapman (1956) + Dachler ΔL",
-        q_gesamt_m3s=q_m3s,
-        q_gesamt_ls=q_ls,
-        q_1m_ls=q_1m_ls,
-        reichweite_m=R,
-        absenkung_am_schlitz_m=s_schlitz,
-        absenkung_mitte_m=z_mitte_ugok - wfa_m_ugok,
-        wasserstand_mitte_m_ugok=z_mitte_ugok,
-        wasserstand_rand_m_ugok=z_rand_ugok,
-        h_aquifer_m=H,
-        zusatzlaenge_dl_m=dl,
-        chapman_faktor=f_chap,
-        t_d_eff_m=t_d_eff,
-        massgebende_punkte=punkte,
-        absenkziel_erfuellt=ziel_ok,
-        warnungen=warnungen,
+        q_ls=q,
+        q_je_m_ls=q / laenge_m,
+        absenkung_rinne_m=s,
+        wasserstand_rinne_m_ugok=gw_m_ugok + s,
+        wasserstand_mitte_m_ugok=z_mitte,
+        wasserstand_rand_m_ugok=z_rand,
+        reichweite_m=reichweite,
+        wirklaenge_m=wirklaenge(s, kf_ms, h),
+        h_aquifer_m=h,
+        chapman_faktor=0.73 + 0.27 * s / h,
+        absenkziel_m_ugok=ziel,
+        absenkziel_erreicht=min(z_mitte, z_rand) >= ziel - 1e-3,
+        q_sicher_ls=_q_rinne_ls(s_sicher, h, kf_ms, laenge_m, d),
+        wasserstand_rinne_sicher_m_ugok=gw_m_ugok + s_sicher,
+        warnungen=warn,
     )
 
 
-def berechne_brunnen_herth_arndts(
+def brunnen_in_zwei_reihen(
+    laenge_m: float, reihenabstand_m: float, n_brunnen: int
+) -> list[tuple[float, float]]:
+    """Toạ độ giếng: hai hàng song song dọc hố, chia đều; gốc toạ độ ở tim hố."""
+    if n_brunnen < 2:
+        raise ValueError("n_brunnen muss mindestens 2 sein")
+    oben = (n_brunnen + 1) // 2
+    xy: list[tuple[float, float]] = []
+    for n, x in ((oben, -0.5 * reihenabstand_m), (n_brunnen - oben, 0.5 * reihenabstand_m)):
+        ys = np.linspace(-0.5 * laenge_m, 0.5 * laenge_m, n) if n > 1 else np.array([0.0])
+        xy.extend((x, float(y)) for y in ys)
+    return xy
+
+
+def _unguenstigster_punkt(
+    brunnen: np.ndarray, sohle: tuple[float, float, float, float]
+) -> float:
+    """max của trung bình ln(khoảng cách tới giếng) trên đáy hố.
+
+    ln r là hàm điều hoà nên cực đại nằm trên BIÊN đáy hố ⇒ chỉ cần quét chu vi.
+    """
+    x0, y0, x1, y1 = sohle
+    t = np.linspace(0.0, 1.0, 201)
+    px = np.concatenate([x0 + t * (x1 - x0), x0 + t * (x1 - x0), np.full(201, x0), np.full(201, x1)])
+    py = np.concatenate([np.full(201, y0), np.full(201, y1), y0 + t * (y1 - y0), y0 + t * (y1 - y0)])
+    r = np.hypot(px[:, None] - brunnen[None, :, 0], py[:, None] - brunnen[None, :, 1])
+    return float(np.log(np.maximum(r, 0.1)).mean(axis=1).max())
+
+
+def berechne_mehrbrunnenanlage(
     *,
-    laenge_m: float,
-    breite_m: float,
-    grabentiefe_m: float,
-    wfa_m_ugok: float,
+    brunnen_xy: Sequence[tuple[float, float]],
+    sohle: tuple[float, float, float, float],
+    brunnentiefe_m: float,
+    aushubtiefe_m: float,
+    gw_m_ugok: float,
     kf_ms: float,
-    tiefe_stauer_m_ugok: float = ANNAHME_TIEFE_STAUER_M,
-    situation: str = "frei",
-    aquifer_maechtigkeit_m: float | None = None,
+    durchmesser_m: float = 0.20,
+    dauer_d: float = PUMPDAUER_D,
+    speicherkoeffizient: float = ANNAHME_SPEICHERKOEFFIZIENT,
+    reichweite_m: float | None = None,
+    stauer_m_ugok: float | None = None,
+    aquifer_ok_m_ugok: float | None = None,
     sicherheitsabstand_m: float = DIN4124_GW_SICHERHEITSABSTAND_M,
-    brunnenradius_rw_m: float = 0.15,
-    filterlaenge_m: float = 4.0,
-) -> BrunnenErgebnis:
-    warnungen: list[str] = []
-    if laenge_m <= 0 or breite_m <= 0 or kf_ms <= 0:
-        raise ValueError("laenge_m, breite_m, kf_ms phải > 0")
+    _ln_x: float | None = None,
+) -> MehrbrunnenErgebnis:
+    """Lưu lượng hệ nhiều giếng quanh hố đào (mặt thoáng).
 
-    ziel_m_ugok = grabentiefe_m + sicherheitsabstand_m
-    s = max(0.0, ziel_m_ugok - wfa_m_ugok)
-    H = max(0.1, tiefe_stauer_m_ugok - wfa_m_ugok)
-
-    if s <= 0.0:
-        return BrunnenErgebnis(
-            situation=situation,
-            q_gesamt_m3s=0.0,
-            q_gesamt_ls=0.0,
-            q_1m_ls=0.0,
-            reichweite_m=0.0,
-            ersatzradius_r0_m=math.sqrt(laenge_m * breite_m / math.pi),
-            absenkung_s_m=0.0,
-            h_aquifer_m=H,
-            anzahl_brunnen_min=0,
-            q_je_brunnen_ls=0.0,
-            q_max_je_brunnen_sichardt_ls=0.0,
-            brunnenabstand_m=0.0,
-            warnungen=["Đoạn khô (trocken), không cần bơm."],
+    Args:
+        sohle: hình chữ nhật ĐÁY hố (x0, y0, x1, y1), cùng hệ toạ độ với ``brunnen_xy``.
+        brunnentiefe_m: đáy giếng; DC coi đây là đáy tầng chứa.
+        reichweite_m: cho sẵn (vd Sichardt); mặc định theo Weyrauch với ``dauer_d``.
+        stauer_m_ugok: chỉ để cảnh báo khi tầng chứa còn tiếp tục dưới đáy giếng.
+        aquifer_ok_m_ugok: nóc tầng chứa; thấp hơn ``gw_m_ugok`` ⇒ tính có áp.
+    """
+    if kf_ms <= 0 or len(brunnen_xy) == 0:
+        raise ValueError("kf_ms > 0 und mindestens ein Brunnen erforderlich")
+    h = brunnentiefe_m - gw_m_ugok
+    s = aushubtiefe_m + sicherheitsabstand_m - gw_m_ugok
+    n = len(brunnen_xy)
+    warn: list[str] = []
+    if s <= 0:
+        return MehrbrunnenErgebnis(0.0, 0.0, 0.0, h, 0.0, n, 0.0, 0.0, h, 0.0)
+    if s >= h:
+        raise ValueError(
+            f"Brunnen zu flach: Absenkziel {gw_m_ugok + s:.2f} m liegt nicht über der Brunnensohle {brunnentiefe_m:.2f} m"
         )
-
-    if s >= H:
-        s = H * 0.95
-        warnungen.append("Độ hạ yêu cầu chạm gần đáy Stauer -> giới hạn h = 0,05·H.")
-
-    h = H - s
-    r0 = math.sqrt(laenge_m * breite_m / math.pi)
-    R = berechne_reichweite(s, kf_ms, modus="brunnen")
-    ln_term = math.log((r0 + R) / r0)
-
-    if situation == "gespannt":
-        M = float(aquifer_maechtigkeit_m) if aquifer_maechtigkeit_m else H
-        q_m3s = 2.0 * math.pi * kf_ms * M * s / ln_term
-    else:
-        q_m3s = math.pi * kf_ms * (H**2 - h**2) / ln_term
-
-    q_ls = q_m3s * 1000.0
-    q_1m_ls = q_ls / laenge_m
-
-    h_f_eff = min(filterlaenge_m, max(h, 1.0))
-    q_max_1_m3s = 2.0 * math.pi * brunnenradius_rw_m * h_f_eff * (math.sqrt(kf_ms) / 15.0)
-    q_max_1_ls = q_max_1_m3s * 1000.0
-
-    n_min = max(2, int(math.ceil(q_ls / max(q_max_1_ls, 1e-6))))
-    umfang = 2.0 * (laenge_m + breite_m)
-    abstand = umfang / n_min
-    if abstand > 25.0:
-        n_min = max(n_min, int(math.ceil(umfang / 25.0)))
-        abstand = umfang / n_min
-        warnungen.append("Tăng số giếng để bước giếng ≤ 25 m nhằm đảm bảo độ hạ đồng đều dọc tuyến.")
-
-    return BrunnenErgebnis(
-        situation=situation,
-        q_gesamt_m3s=q_m3s,
-        q_gesamt_ls=q_ls,
-        q_1m_ls=q_1m_ls,
-        reichweite_m=R,
-        ersatzradius_r0_m=r0,
-        absenkung_s_m=s,
-        h_aquifer_m=H,
-        anzahl_brunnen_min=n_min,
-        q_je_brunnen_ls=q_ls / n_min,
-        q_max_je_brunnen_sichardt_ls=q_max_1_ls,
-        brunnenabstand_m=abstand,
-        warnungen=warnungen,
+    d = h
+    if aquifer_ok_m_ugok is not None and aquifer_ok_m_ugok > gw_m_ugok:
+        d = brunnentiefe_m - aquifer_ok_m_ugok
+        if d <= 0:
+            raise ValueError("Brunnen zu flach: er erreicht den Grundwasserleiter nicht")
+    r = reichweite_m or reichweite_weyrauch(d, kf_ms, dauer_d, speicherkoeffizient)
+    ln_x = _ln_x if _ln_x is not None else _unguenstigster_punkt(np.asarray(brunnen_xy, float), sohle)
+    nenner = math.log(r) - ln_x
+    if nenner <= 0.05:
+        raise ValueError(
+            f"Reichweite {r:.0f} m ist kleiner als der mittlere Brunnenabstand zum ungünstigsten Punkt; "
+            "die Mehrbrunnenformel gilt hier nicht"
+        )
+    q_halten = math.pi * kf_ms * _potentialdifferenz(h, s, d) / nenner * 1000.0
+    q_absenken = FAKTOR_ABSENKPHASE * q_halten
+    q_einzeln = q_absenken / n
+    filterhoehe = q_einzeln / 1000.0 / (math.pi * durchmesser_m * math.sqrt(kf_ms) / 15.0)
+    reserve = h - s - filterhoehe
+    if reserve < 0:
+        warn.append(
+            f"Fassungsvermögen nach Sichardt überschritten: benetzte Filterhöhe {filterhoehe:.2f} m nötig, "
+            f"{h - s:.2f} m vorhanden. Mehr oder tiefere Brunnen."
+        )
+    if stauer_m_ugok is not None and stauer_m_ugok - brunnentiefe_m > 1.0:
+        warn.append(
+            f"Grundwasserleiter reicht {stauer_m_ugok - brunnentiefe_m:.1f} m unter die Brunnensohle; "
+            "der Zustrom von unten ist in der Brunnenformel nicht enthalten (Q zu klein)."
+        )
+    return MehrbrunnenErgebnis(
+        q_halten, q_absenken, s, h, r, n, q_einzeln, filterhoehe, reserve, math.exp(ln_x), warn
     )
 
 
-def berechne_superposition_brunnenreihe(
-    well_coords_xy: Sequence[tuple[float, float]],
-    q_wells_m3s: Sequence[float],
-    eval_points_xy: Sequence[tuple[float, float]],
-    *,
-    H_m: float,
-    kf_ms: float,
-    reichweite_m: float,
-    situation: str = "frei",
-    aquifer_maechtigkeit_m: float | None = None,
-    r_min_m: float = 0.15,
-) -> np.ndarray:
-    out = np.zeros(len(eval_points_xy), dtype=float)
-    M = float(aquifer_maechtigkeit_m or H_m)
-    for idx, (px, py) in enumerate(eval_points_xy):
-        if situation == "gespannt":
-            s_sum = 0.0
-            for (wx, wy), qi in zip(well_coords_xy, q_wells_m3s):
-                r = max(r_min_m, math.hypot(px - wx, py - wy))
-                if r < reichweite_m:
-                    s_sum += (qi / (2.0 * math.pi * kf_ms * M)) * math.log(reichweite_m / r)
-            out[idx] = min(s_sum, H_m)
-        else:
-            dh2_sum = 0.0
-            for (wx, wy), qi in zip(well_coords_xy, q_wells_m3s):
-                r = max(r_min_m, math.hypot(px - wx, py - wy))
-                if r < reichweite_m:
-                    dh2_sum += (qi / (math.pi * kf_ms)) * math.log(reichweite_m / r)
-            h_val = math.sqrt(max(0.0, H_m**2 - dh2_sum))
-            out[idx] = H_m - h_val
-    return out
+def waehle_brunnentiefe(
+    *, stauer_m_ugok: float, zuschlag_m: float = 0.40, schritt_m: float = 0.10, **anlage
+) -> MehrbrunnenErgebnis | None:
+    """Giếng nông nhất (bước ``schritt_m``) còn đủ công suất Sichardt, cộng ``zuschlag_m``.
 
-
-def loese_2d_querschnitt_fdm(
-    *,
-    laenge_m: float,
-    abstand_schlitze_m: float,
-    grabentiefe_m: float,
-    drainage_tiefe_m: float,
-    wfa_m_ugok: float,
-    tiefe_stauer_m_ugok: float,
-    kf_ms: float,
-    reichweite_m: float,
-    drainage_abstand_zum_rand_m: float = 0.70,
-    kf_schichten: Sequence[tuple[float, float, float]] | None = None,
-    dx_m: float = 0.50,
-    dz_m: float = 0.50,
-) -> Fdm2DErgebnis:
-    a = 0.5 * abstand_schlitze_m
-    H = max(0.5, tiefe_stauer_m_ugok - wfa_m_ugok)
-    h_drain = max(0.0, tiefe_stauer_m_ugok - drainage_tiefe_m)
-    R = max(5.0, reichweite_m)
-
-    x_max = a + R
-    nx = max(25, min(220, int(round(x_max / dx_m)) + 1))
-    nz = max(12, min(100, int(round(H / dz_m)) + 1))
-    x = np.linspace(0.0, x_max, nx)
-    z = np.linspace(0.0, H, nz)
-    dx = x[1] - x[0]
-    dz = z[1] - z[0]
-
-    kz_arr = np.full(nz, float(kf_ms), dtype=float)
-    if kf_schichten:
-        for iz, z_above_stauer in enumerate(z):
-            depth_ugok = tiefe_stauer_m_ugok - z_above_stauer
-            for ok_u, uk_u, k_lay in kf_schichten:
-                if ok_u <= depth_ugok <= uk_u and k_lay > 0:
-                    kz_arr[iz] = float(k_lay)
-                    break
-
-    ix_drain = int(np.argmin(np.abs(x - a)))
-    iz_drain = int(np.argmin(np.abs(z - h_drain)))
-
-    n_tot = nx * nz
-    A_mat = lil_matrix((n_tot, n_tot), dtype=float)
-    rhs = np.zeros(n_tot, dtype=float)
-
-    def idx(ix: int, iz: int) -> int:
-        return ix * nz + iz
-
-    for ix in range(nx):
-        for iz in range(nz):
-            p = idx(ix, iz)
-            if ix == nx - 1:
-                A_mat[p, p] = 1.0
-                rhs[p] = H
-                continue
-            if ix == ix_drain and iz >= iz_drain:
-                A_mat[p, p] = 1.0
-                rhs[p] = h_drain
-                continue
-
-            diag = 0.0
-            k_here = kz_arr[iz]
-            for step in (-1, 1):
-                jx = ix + step
-                if 0 <= jx < nx:
-                    c = k_here / (dx * dx)
-                    A_mat[p, idx(jx, iz)] = c
-                    diag -= c
-            for step in (-1, 1):
-                jz = iz + step
-                if 0 <= jz < nz:
-                    k_nb = kz_arr[jz]
-                    k_int = (2.0 * k_here * k_nb) / (k_here + k_nb)
-                    c = k_int / (dz * dz)
-                    A_mat[p, idx(ix, jz)] = c
-                    diag -= c
-            A_mat[p, p] = diag
-
-    h_field = spsolve(A_mat.tocsr(), rhs).reshape((nx, nz))
-
-    dh_dx_right = (h_field[-1, :] - h_field[-2, :]) / dx
-    q_one_side_1m = float(np.trapz(kz_arr * dh_dx_right, z))
-    q_1m_ls = 2.0 * q_one_side_1m * 1000.0
-    q_gesamt_ls = q_1m_ls * laenge_m
-
-    z_surf_ugok = tiefe_stauer_m_ugok - h_field[:, -1]
-    ix_rand = int(np.argmin(np.abs(x - max(0.0, a - drainage_abstand_zum_rand_m))))
-    z_mitte_ugok = float(z_surf_ugok[0])
-    z_rand_ugok = float(z_surf_ugok[ix_rand])
-
-    z_sohle_above_stauer = max(0.0, tiefe_stauer_m_ugok - grabentiefe_m)
-    iz_sohle = int(np.argmin(np.abs(z - z_sohle_above_stauer)))
-    iz_lo = max(0, iz_sohle - 1)
-    iz_hi = min(nz - 1, iz_sohle + 1)
-    if iz_hi > iz_lo and ix_rand >= 1:
-        i_up_arr = (h_field[: ix_rand + 1, iz_lo] - h_field[: ix_rand + 1, iz_hi]) / (
-            (iz_hi - iz_lo) * dz
-        )
-        max_i = float(max(0.0, np.max(i_up_arr)))
-    else:
-        max_i = 0.0
-
-    return Fdm2DErgebnis(
-        q_gesamt_ls=q_gesamt_ls,
-        q_1m_ls=q_1m_ls,
-        wasserstand_mitte_m_ugok=z_mitte_ugok,
-        wasserstand_rand_m_ugok=z_rand_ugok,
-        max_exit_gradient_sohle=max_i,
-        x_m=x,
-        z_oberflaeche_m_ugok=z_surf_ugok,
-        nx=nx,
-        nz=nz,
-    )
+    Đội tính chọn sâu hơn mức tối thiểu 0,1–0,7 m, trung vị 0,4 m (231 ca FT2) ⇒ đó là ``zuschlag_m``.
+    Trả ``None`` khi không có độ sâu nào trong tầng chứa thoả.
+    """
+    start = anlage["aushubtiefe_m"] + anlage.get("sicherheitsabstand_m", DIN4124_GW_SICHERHEITSABSTAND_M)
+    n = int((stauer_m_ugok - start) / schritt_m)
+    anlage["_ln_x"] = _unguenstigster_punkt(np.asarray(anlage["brunnen_xy"], float), anlage["sohle"])
+    for i in range(1, n + 1):
+        try:
+            erg = berechne_mehrbrunnenanlage(brunnentiefe_m=start + i * schritt_m, **anlage)
+        except ValueError:
+            continue
+        if erg.reserve_m >= 0:
+            tiefe = min(start + i * schritt_m + zuschlag_m, stauer_m_ugok)
+            return berechne_mehrbrunnenanlage(
+                brunnentiefe_m=round(tiefe, 2), stauer_m_ugok=stauer_m_ugok, **anlage
+            )
+    return None

@@ -1,0 +1,493 @@
+{
+  "_quelle": "DC-Absenkung-Modelle Feintrassierung Stufe 2 (scripts/extract_dc_modelle.py)",
+  "_hinweis": "Häufigster Wert je Profil; abweichende Werte mit Anzahl unter andere_werte.",
+  "profile": {
+    "WH_1S_HDD_ANGL_4,8m": {
+      "n_modelle": 35,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnenabstand_m": {
+          "15.7": 2
+        },
+        "rinnentiefe_m": {
+          "3.0": 8,
+          "4.5": 2
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 3,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 15.3,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_1S_HDD_ANGL_5,4m": {
+      "n_modelle": 5,
+      "art": "rinne",
+      "andere_werte": {},
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 3,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 16.5,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_1S_KP_ALL_3,0m": {
+      "n_modelle": 2,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.1": 1
+        }
+      },
+      "aushubtiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 8.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.4,
+      "brunnenreihen_abstand_m": 9.6,
+      "brunnenabstand_m": 3.06
+    },
+    "WH_1S_KP_ALL_3,5m": {
+      "n_modelle": 8,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.2": 2,
+          "4.4": 1,
+          "4.3": 1
+        }
+      },
+      "aushubtiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 9.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.5,
+      "brunnenreihen_abstand_m": 10.6,
+      "brunnenabstand_m": 3.06
+    },
+    "WH_1S_KP_ALL_4,0m": {
+      "n_modelle": 2,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.8": 1
+        }
+      },
+      "aushubtiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 10.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 5.4,
+      "brunnenreihen_abstand_m": 11.6,
+      "brunnenabstand_m": 3.0
+    },
+    "WH_1S_RG_MUF": {
+      "n_modelle": 16,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "3.7": 4,
+          "3.8": 2,
+          "3.6": 2,
+          "3.9": 1
+        }
+      },
+      "aushubtiefe_m": 2.9,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 13.8,
+      "sohlbreite_m": 8.0,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.1,
+      "brunnenreihen_abstand_m": 14.8,
+      "brunnenabstand_m": 3.25
+    },
+    "WH_1S_RG_OBW": {
+      "n_modelle": 72,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "3.0": 7,
+          "3.2": 4,
+          "5.0": 1,
+          "4.5": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 5.8,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 7.2,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_2S_HDD_ANGL_4,8m": {
+      "n_modelle": 27,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnenabstand_m": {
+          "29.9": 2
+        },
+        "rinnentiefe_m": {
+          "4.0": 3,
+          "3.0": 2,
+          "4.5": 2,
+          "5.0": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 29.7,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_2S_HDD_ANGL_5,0m": {
+      "n_modelle": 6,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "2.8": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 30.7,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 3.0
+    },
+    "WH_2S_HDD_ANGL_5,4m": {
+      "n_modelle": 41,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "3.8": 4,
+          "3.0": 3,
+          "3.2": 2,
+          "4.5": 2
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 32.7,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_2S_HDD_ANGL_5,5m": {
+      "n_modelle": 5,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "2.8": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 33.2,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 3.0
+    },
+    "WH_2S_HDD_ANGL_6,0m": {
+      "n_modelle": 6,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "2.8": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 35.7,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 3.0
+    },
+    "WH_2S_HDD_ANGL_7,0m": {
+      "n_modelle": 7,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnenabstand_m": {
+          "44.86": 1
+        },
+        "rinnentiefe_m": {
+          "4.0": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 40.7,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 3.0
+    },
+    "WH_2S_HDD_ANGL_8,0m": {
+      "n_modelle": 4,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnentiefe_m": {
+          "3.0": 2
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 4.3,
+      "sohlbreite_m": 0.7,
+      "n_graeben": 6,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 43.2,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    },
+    "WH_2S_KP_ALL_2,5m": {
+      "n_modelle": 26,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "3.6": 6,
+          "3.5": 3,
+          "3.2": 3,
+          "3.8": 2
+        }
+      },
+      "aushubtiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 7.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 3.7,
+      "brunnenreihen_abstand_m": 15.1,
+      "brunnenabstand_m": 3.23
+    },
+    "WH_2S_KP_ALL_3,0m": {
+      "n_modelle": 14,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "3.8": 3,
+          "3.9": 3,
+          "4.2": 2,
+          "4.3": 1
+        }
+      },
+      "aushubtiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 8.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.0,
+      "brunnenreihen_abstand_m": 16.1,
+      "brunnenabstand_m": 3.14
+    },
+    "WH_2S_KP_ALL_3,5m": {
+      "n_modelle": 9,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.5": 2,
+          "4.3": 2,
+          "4.7": 1
+        }
+      },
+      "aushubtiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 9.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.9,
+      "brunnenreihen_abstand_m": 17.1,
+      "brunnenabstand_m": 3.08
+    },
+    "WH_2S_KP_ALL_4,0m": {
+      "n_modelle": 25,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.9": 6,
+          "4.8": 5,
+          "5.4": 4,
+          "5.5": 1
+        }
+      },
+      "aushubtiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 10.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 5.0,
+      "brunnenreihen_abstand_m": 18.1,
+      "brunnenabstand_m": 3.06
+    },
+    "WH_2S_KP_ALL_4,5m": {
+      "n_modelle": 12,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "5.4": 3,
+          "5.9": 1,
+          "5.2": 1,
+          "6.0": 1
+        }
+      },
+      "aushubtiefe_m": 4.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 11.2,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "brunnentiefe_m": 5.5,
+      "brunnenreihen_abstand_m": 19.1,
+      "brunnenabstand_m": 3.03
+    },
+    "WH_2S_KP_MSP_2,5m": {
+      "n_modelle": 2,
+      "art": "brunnen",
+      "andere_werte": {},
+      "aushubtiefe_m": 2.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 9.7,
+      "sohlbreite_m": 4.7,
+      "n_graeben": 1,
+      "brunnentiefe_m": 3.7,
+      "brunnenreihen_abstand_m": 18.1,
+      "brunnenabstand_m": 3.3
+    },
+    "WH_2S_KP_MSP_3,0m": {
+      "n_modelle": 34,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.5": 8,
+          "4.0": 4,
+          "3.8": 4,
+          "4.3": 3
+        }
+      },
+      "aushubtiefe_m": 3.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 9.7,
+      "sohlbreite_m": 3.7,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.1,
+      "brunnenreihen_abstand_m": 19.1,
+      "brunnenabstand_m": 3.31
+    },
+    "WH_2S_KP_MSP_3,5m": {
+      "n_modelle": 10,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.3": 4
+        }
+      },
+      "aushubtiefe_m": 3.5,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 10.7,
+      "sohlbreite_m": 3.7,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.4,
+      "brunnenreihen_abstand_m": 20.1,
+      "brunnenabstand_m": 3.02
+    },
+    "WH_2S_KP_MSP_4,0m": {
+      "n_modelle": 12,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "4.8": 3,
+          "4.9": 3
+        }
+      },
+      "aushubtiefe_m": 4.0,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 12.7,
+      "sohlbreite_m": 4.7,
+      "n_graeben": 1,
+      "brunnentiefe_m": 5.0,
+      "brunnenreihen_abstand_m": 23.1,
+      "brunnenabstand_m": 3.08
+    },
+    "WH_2S_RG_MUF": {
+      "n_modelle": 58,
+      "art": "brunnen",
+      "andere_werte": {
+        "brunnentiefe_m": {
+          "3.7": 8,
+          "3.9": 7,
+          "3.8": 6,
+          "4.2": 4
+        }
+      },
+      "aushubtiefe_m": 2.9,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 13.8,
+      "sohlbreite_m": 8.0,
+      "n_graeben": 1,
+      "brunnentiefe_m": 4.1,
+      "brunnenreihen_abstand_m": 20.4,
+      "brunnenabstand_m": 3.26
+    },
+    "WH_2S_RG_OBW": {
+      "n_modelle": 136,
+      "art": "rinne",
+      "andere_werte": {
+        "rinnenabstand_m": {
+          "13.2": 1
+        },
+        "randabstand_m": {
+          "2.2": 1
+        },
+        "rinnentiefe_m": {
+          "3.0": 20,
+          "3.5": 3,
+          "3.2": 1
+        }
+      },
+      "aushubtiefe_m": 1.8,
+      "boeschung_grad": 45.0,
+      "breite_oben_m": 5.8,
+      "sohlbreite_m": 2.2,
+      "n_graeben": 1,
+      "rinnenanordnung": "doppel",
+      "rinnenabstand_m": 13.75,
+      "randabstand_m": 2.5,
+      "rinnentiefe_m": 2.8
+    }
+  },
+  "ausfuehrungsplanung": {
+    "_hinweis": "Ausführungsplanung: eine Rinne in der Achse jedes Kabelgrabens, Länge = Abschnittslänge",
+    "n_modelle": 15,
+    "rinnenanordnung": "einzel",
+    "rinnentiefe_m": 2.4
+  }
+}
