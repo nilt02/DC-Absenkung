@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from typing import Any
 
 from . import hydraulik as hy
 from .geotechnik import nachweis_auftrieb_upl
@@ -55,6 +56,9 @@ class AbschnittErgebnis:
     upl_mu: float = math.nan
     ampel: str = "grau"
     hinweise: list[str] = field(default_factory=list)
+    #: (tên phương án, ``QuerschnittErgebnis``) của mặt cắt số — để vẽ đường hạ. x đo từ trục đối xứng:
+    #: rãnh thấm = giữa hai rãnh (một rãnh: tim rãnh), giếng = trục giếng thay thế. Rỗng khi không chạy.
+    querschnitte: list[tuple[str, Any]] = field(default_factory=list)
 
     def melde(self, text: str, stufe: str = "info") -> None:
         """Ghi một câu cho đội tính; ``stufe`` = info | gelb | rot (đèn chỉ lên, không xuống; info không đổi đèn)."""
@@ -63,6 +67,10 @@ class AbschnittErgebnis:
         rang = {"grau": 0, "gruen": 1, "gelb": 2, "rot": 3}
         if stufe in ("gelb", "rot") and rang[stufe] > rang.get(self.ampel, 0):
             self.ampel = stufe
+
+
+def _variante(kh_zu_kv: float) -> str:
+    return "isotrop" if kh_zu_kv == 1.0 else f"kh/kv = {kh_zu_kv:g}"
 
 
 def oberkante_aquifer(schichten: Schichten) -> float | None:
@@ -223,6 +231,7 @@ def _rinne(e, geom, laenge, gw, schichten, stauer, aq_ok, sicher, stand):
             wasserstand_entnahme_m_ugok=min(r.wasserstand_rinne_m_ugok, t2), randabstand_m=rand,
             achsabstand_m=halb if n == 2 else 0.0, kh_zu_kv=aniso,
         )
+        e.querschnitte.append((_variante(aniso), q))
         return x * q.q_ls, q.konvergiert, q.bilanzfehler
 
     return zwei_d if r.absenkung_rinne_m > 0.02 else None
@@ -275,6 +284,7 @@ def _brunnen(e, geom, laenge, gw, schichten, stauer, aq_ok, sicher):
             wasserstand_entnahme_m_ugok=min(ziel, tiefe, stauer), randabstand_m=max(rw - r0, 5.0), breite_m=2.0 * r0,
             kh_zu_kv=aniso, achsensymmetrisch=True, feinheit_m=0.10,
         )
+        e.querschnitte.append((_variante(aniso), q))
         return q.q_ls, q.konvergiert, q.bilanzfehler
 
     return zwei_d if r.absenkung_m > 0.02 else None

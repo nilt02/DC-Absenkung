@@ -233,11 +233,18 @@ def pruefe_zeile(
     dc_modell: DcModell | None = None,
     querschnitt: bool = True,
     sicherheitsabstand_m: float = 0.50,
+    details: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Một dòng kết quả, tên cột như ``calc_wasserhaltung`` để dùng chung ``reporting``.
 
     Q chính: HGW5, kf Mittelwert, chiều sâu rãnh của bảng (không có: của model DC, không có nữa: chiều
     sâu cần thiết). Thêm: Q với kf 90 %, Q ở MGW và lượng bơm mỗi ngày ở MGW.
+
+    Args:
+        details: dict trống ⇒ được điền thứ phép tính chính đã dùng, để vẽ mà không tính lại: ``geom``
+            (``GrabenGeometrie``, chiều sâu rãnh đã chọn), ``schichten`` (nóc, đáy, kf) tới Stauer, ``stauer_m_ugok``,
+            ``stauer_quelle``, ``rinnentiefe_m``, ``ergebnis`` (``AbschnittErgebnis``, có ``querschnitte``).
+            Không điền khi bảng không có lớp dùng được.
     """
     zeile: dict[str, Any] = dict(
         bmk=z.bmk, sektion=z.sektion, wh_profil=z.wh_profil, laenge_m=_nan(z.laenge_m), szenario="HGW5",
@@ -285,6 +292,11 @@ def pruefe_zeile(
     modell_tiefe = dc_modell.rinne.tiefe_m if dc_modell is not None and dc_modell.rinne is not None else None
     tiefe = z.drainagentiefe_m or modell_tiefe or erforderlich or geom.rinnentiefe_m
     e = rechne(z.hgw5_m_ugok, sch, tiefe, querschnitt)
+    if details is not None:
+        details.update(
+            geom=replace(geom, rinnentiefe_m=tiefe) if geom.art == "rinne" and tiefe else geom,
+            schichten=list(sch), stauer_m_ugok=stauer, stauer_quelle=quelle, rinnentiefe_m=tiefe, ergebnis=e,
+        )
     if geom.art == "rinne" and e.methode:
         e.methode += " je Kabelgraben"
     if z.anmerkung and "ausstehend" in z.anmerkung.lower():

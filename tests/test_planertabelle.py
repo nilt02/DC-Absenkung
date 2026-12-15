@@ -127,6 +127,28 @@ class TestPlanertabelle(unittest.TestCase):
         r = pruefe_zeile(z, katalog=self.kat, modelle=self.prof, dc_modell=_dc_modell_0302())
         self.assertGreater(r["q_2d_aniso_ls"], 2.0 * r["q_calc_ls"])
 
+    def test_details_liefern_kurven_ohne_zahlen_zu_aendern(self) -> None:
+        """``details`` + ``querschnitte`` cho phép vẽ Querprofil mà không tính lại; số trong dòng kết quả không đổi."""
+        z = lese_planertabelle(self.mit)[0]
+        ohne = pruefe_zeile(z, katalog=self.kat, modelle=self.prof, dc_modell=_dc_modell_0302())
+        d: dict = {}
+        mit = pruefe_zeile(z, katalog=self.kat, modelle=self.prof, dc_modell=_dc_modell_0302(), details=d)
+        for k in ("q_calc_ls", "q_2d_ls", "q_2d_aniso_ls", "r_calc_m", "ampel", "warnungen"):
+            self.assertEqual(mit[k], ohne[k], k)
+        self.assertEqual((d["stauer_m_ugok"], d["stauer_quelle"], d["rinnentiefe_m"]), (50.0, "DC-Modell", 2.5))
+        self.assertEqual(d["geom"].rinnentiefe_m, 2.5)
+        self.assertEqual(d["schichten"][-1][1], 29.0)
+        qs = d["ergebnis"].querschnitte
+        self.assertEqual([n for n, _q in qs], ["isotrop", "kh/kv = 10"])
+        iso = qs[0][1]
+        self.assertAlmostEqual(z.laenge_m * iso.q_ls, mit["q_2d_ls"], places=9)
+        self.assertTrue((iso.x_m[1:] > iso.x_m[:-1]).all())
+        self.assertTrue(((iso.wasserstand_m_ugok >= z.hgw5_m_ugok - 1e-6) & (iso.wasserstand_m_ugok <= 2.5 + 1e-6)).all())
+        # Không chạy mặt cắt số ⇒ không có đường hạ.
+        d2: dict = {}
+        pruefe_zeile(z, katalog=self.kat, modelle=self.prof, dc_modell=_dc_modell_0302(), querschnitt=False, details=d2)
+        self.assertEqual(d2["ergebnis"].querschnitte, [])
+
     def test_trocken_und_kf_tippfehler(self) -> None:
         z = lese_planertabelle(self.mit)[1]
         r = pruefe_zeile(z, katalog=self.kat, modelle=self.prof, querschnitt=False)
