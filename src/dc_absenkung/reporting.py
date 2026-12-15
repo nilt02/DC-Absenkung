@@ -30,6 +30,8 @@ SPALTEN: list[tuple[str, str, int | None]] = [
     ("rechenwert_m", "GW [m u. GOK]", 2),
     ("status_berechnet", "Status", None),
     ("situation_gw", "Spannungszustand", None),
+    ("stauer_m_ugok", "Stauer [m u. GOK]", 1),
+    ("stauer_quelle", "Stauer aus", None),
     ("kf_ms", "kf Entnahmeschicht [m/s]", None),
     ("methode_calc", "Verfahren", None),
     ("q_dc_ls", "Q DC-Absenkung [l/s]", 2),
@@ -37,6 +39,7 @@ SPALTEN: list[tuple[str, str, int | None]] = [
     ("delta_q_pct", "Abweichung [%]", 0),
     ("q_halten_ls", "Q Halten [l/s]", 2),
     ("q_sicher_ls", "Q sichere Seite [l/s]", 2),
+    ("q_kf90_ls", "Q mit kf 90 % [l/s]", 2),
     ("q_2d_ls", "Q Querschnitt kv = kh [l/s]", 1),
     ("q_2d_aniso_ls", "Q Querschnitt kv = kh/10 [l/s]", 1),
     ("q_stirn_ls", "+ Stirnseiten bis [l/s]", 1),
@@ -46,8 +49,13 @@ SPALTEN: list[tuple[str, str, int | None]] = [
     ("z_entnahme_ugok", "Wasserstand Entnahme [m u. GOK]", 2),
     ("z_mitte_ugok", "Wasserstand Kontrollpunkt [m u. GOK]", 2),
     ("entnahmetiefe_m", "Rinnen-/Brunnensohle [m u. GOK]", 2),
+    ("rinnentiefe_tabelle_m", "Drainagentiefe Tabelle [m]", 2),
+    ("rinnentiefe_erf_m", "Drainagentiefe erforderlich [m]", 2),
     ("n_brunnen", "Brunnen", 0),
     ("upl_mu", "Auftrieb μ", 2),
+    ("mgw_m_ugok", "MGW [m u. GOK]", 2),
+    ("q_mgw_ls", "Q bei MGW [l/s]", 2),
+    ("v_mgw_m3d", "Fördermenge bei MGW [m³/d]", 0),
     ("completeness_level", "Datenstufe", 0),
     ("ampel", "Ampel", None),
     ("warnungen", "Hinweise", None),
@@ -160,7 +168,7 @@ def _kopf(entwurf: list[str], titel: str) -> list[str]:
 
 
 def export_excel_report(
-    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None,
+    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None, verfahren: list[str] | None = None,
     title: str = "Bauwasserhaltung – Nachrechnung und Prüfung",
 ) -> Path:
     """Một sheet mỗi bảng; ô đèn tô màu, tiêu đề cố định, lọc tự động."""
@@ -181,7 +189,7 @@ def export_excel_report(
                     ws.cell(i, 1, z).font = Font(bold=i == 1 or z.startswith("ENTWURF"), size=13 if i == 1 else 10,
                                                  color="842029" if z.startswith("ENTWURF") else "1F3A52")
                 r = start + len(t) + 3
-                for block, texte in (("Verfahren", METHODIK), ("Grenzen", GRENZEN)):
+                for block, texte in (("Verfahren", METHODIK + (verfahren or [])), ("Grenzen", GRENZEN)):
                     ws.cell(r, 1, block).font = Font(bold=True)
                     for txt in texte:
                         r += 1
@@ -219,7 +227,7 @@ def _md(t: pd.DataFrame) -> str:
 
 
 def export_markdown_report(
-    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None,
+    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None, verfahren: list[str] | None = None,
     title: str = "Bauwasserhaltung – Nachrechnung und Prüfung", max_zeilen: int = 40,
 ) -> Path:
     entw = entwurf_warnings if entwurf_warnings is not None else collect_entwurf_warnings()
@@ -228,7 +236,7 @@ def export_markdown_report(
     teile = [f"# {kopf[0]}", "", kopf[1], ""]
     teile += [f"> **{z}**" for z in kopf[2:]] + ([""] if kopf[2:] else [])
     teile += ["## Übersicht", "", _md(tab["Übersicht"]), ""]
-    teile += ["## Verfahren", ""] + [f"- {t}" for t in METHODIK] + [""]
+    teile += ["## Verfahren", ""] + [f"- {t}" for t in METHODIK + (verfahren or [])] + [""]
     rot = df[df["ampel"] == "rot"]
     if not rot.empty:
         teile += [f"## Ampel rot ({len(rot)})", "", _md(_deutsch(rot).head(max_zeilen)), ""]
@@ -241,7 +249,7 @@ def export_markdown_report(
 
 
 def export_docx_report(
-    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None,
+    df: pd.DataFrame, out_path: Path, *, entwurf_warnings: list[str] | None = None, verfahren: list[str] | None = None,
     title: str = "Bauwasserhaltung – Nachrechnung und Prüfung", max_zeilen: int = 40,
 ) -> Path:
     from docx import Document
@@ -271,7 +279,7 @@ def export_docx_report(
     doc.add_heading("Übersicht", 1)
     tabelle(tab["Übersicht"])
     doc.add_heading("Verfahren", 1)
-    for t in METHODIK:
+    for t in METHODIK + (verfahren or []):
         doc.add_paragraph(t, style="List Bullet")
     rot = df[df["ampel"] == "rot"]
     if not rot.empty:
